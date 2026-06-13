@@ -36,6 +36,7 @@ import {
 } from '@angular/core';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {MatSnackBar} from '@angular/material/snack-bar';
+import {loadGraphsJson} from '../../common/utils';
 import {AppService} from './app_service';
 import {GLOBAL_KEY} from './common/consts';
 import {Graph, GraphCollection} from './common/input_graph';
@@ -210,6 +211,19 @@ export abstract class ModelGraphVisualizerBase
             this.handleSelectNodeByNodeIdFromPostMessage(nodeId);
           }
           break;
+        case 'model-explorer-load-graph-collections': {
+          const graphJson = data['graphCollections'];
+          const fileName = data['fileName'] || 'postMessage';
+          if (graphJson) {
+            const result = loadGraphsJson(graphJson, fileName);
+            if (result.graphCollections) {
+              this.appService.addGraphCollections(
+                result.graphCollections,
+              );
+            }
+          }
+          break;
+        }
         default:
           break;
       }
@@ -228,6 +242,15 @@ export abstract class ModelGraphVisualizerBase
       });
 
     this.initThreejs();
+
+    // Signal to parent frames that the visualizer is ready to receive
+    // graph collections via postMessage.
+    window.parent.postMessage(
+      {
+        'cmd': 'model-explorer-ready',
+      },
+      '*',
+    );
 
     // Data and functions needed for testing.
     // tslint:disable-next-line:no-any Allow arbitrary types.
