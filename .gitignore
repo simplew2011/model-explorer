@@ -167,3 +167,5 @@ cython_debug/
 # Bazel
 /bazel-*
 MODULE.bazel.lock
+.codegraph
+.vscode
