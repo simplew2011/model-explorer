@@ -36,6 +36,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatSelect, MatSelectModule} from '@angular/material/select';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {setAnchorHref} from 'safevalues/dom';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 import {AppService} from './app_service';
 import {Graph, GraphCollection} from './common/input_graph';
 import {exportToResource} from './common/utils';
@@ -70,6 +71,7 @@ const LABEL_WIDTHS: {[label: string]: number} = {};
   selector: 'graph-selector',
   imports: [
     CommonModule,
+    I18nPipe,
     MatFormFieldModule,
     MatIconModule,
     MatSelectModule,
@@ -169,6 +171,7 @@ export class GraphSelector {
 
   constructor(
     private readonly appService: AppService,
+    private readonly i18n: I18nService,
     private readonly overlay: Overlay,
     private readonly viewContainerRef: ViewContainerRef,
   ) {
@@ -250,7 +253,7 @@ export class GraphSelector {
   }
 
   getGraphLabel(graph: Graph): string {
-    return `${graph.id} (${graph.nodes.length} nodes)`;
+    return `${graph.id} (${graph.nodes.length} ${this.i18n.translate('nodes')})`;
   }
 
   get graphSelectorDropdownWidth(): number {

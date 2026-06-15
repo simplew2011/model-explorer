@@ -38,10 +38,10 @@ limitations under the License.
               <mat-spinner color="primary" diameter="18">
               </mat-spinner>
             }
-            Processing graph...
+            {{'Processing graph...' | i18n}}
           </div>
           <div class="stay-on-page-info">
-            Please remain on this page while the model is being processed
+            {{'Please remain on this page while the model is being processed' | i18n}}
           </div>
           <div class="progress-bar-wrapper">
             <div class="progress-bar-container">
@@ -84,12 +84,12 @@ limitations under the License.
       <div class="buttons-container">
         <div class="icon-container swap" (click)="handleClickSwapPane()"
             (mousedown)="$event.stopPropagation()"
-            matTooltip="Swap pane">
+            [matTooltip]="'Swap pane' | i18n">
           <mat-icon>swap_horiz</mat-icon>
         </div>
         <div class="icon-container close" (click)="handleClickClosePane(pane)"
             (mousedown)="$event.stopPropagation()"
-            matTooltip="Close pane">
+            [matTooltip]="'Close pane' | i18n">
           <mat-icon>close</mat-icon>
         </div>
       </div>
@@ -112,7 +112,7 @@ limitations under the License.
         [style.left]="resizerLeft">
       <sync-navigation-button></sync-navigation-button>
       <div class="no-mapped-node-message" #noMappedNodeMessage>
-        No mapped node found
+        {{'No mapped node found' | i18n}}
       </div>
     </div>
   }

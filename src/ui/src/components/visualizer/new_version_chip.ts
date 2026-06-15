@@ -20,6 +20,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   Injectable,
+  inject,
   signal,
 } from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
@@ -27,6 +28,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {IS_EXTERNAL} from '../../common/flags';
 import {getElectronApi} from '../../common/utils';
 import {Bubble} from '../bubble/bubble';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 
 const CHECK_NEW_VERSION = '/api/v1/check_new_version';
 
@@ -78,22 +80,21 @@ export class NewVersionService {
 @Component({
   standalone: true,
   selector: 'new-version-chip',
-  imports: [Bubble, CommonModule, MatIconModule],
+  imports: [Bubble, CommonModule, I18nPipe, MatIconModule],
   template: `
 @if (info().version !== '') {
   <div class="container"
       [bubble]="upgrade"
       [hoverDelayMs]="100">
     <mat-icon>upgrade</mat-icon>
-    New version available
+    {{'New version available' | i18n}}
   </div>
   <ng-template #upgrade>
     <div class="model-explorer-upgrade-popup">
-      Model Explorer <span class="bold">v{{info().version}}</span> is available.
-      You are running <span class="bold">v{{info().runningVersion}}</span>.
+      {{'Model Explorer v{version} is available. You are running v{runningVersion}.' | i18n}}
       @if (!isElectron) {
         <div class="upgrade-command">
-          Run the following command in your console to upgrade:
+          {{'Run the following command in your console to upgrade:' | i18n}}
           <div class="code">
             pip install -U ai-edge-model-explorer
           </div>
@@ -103,14 +104,14 @@ export class NewVersionService {
         <div class="release-notes">
           <mat-icon class="item-icon">description</mat-icon>
           <a [href]="info().releaseUrl" target="_blank">
-            Release notes
+            {{'Release notes' | i18n}}
           </a>
         </div>
         @if (isElectron &&info().desktopAppUrl) {
           <div class="download-desktop-app">
             <mat-icon class="item-icon">get_app</mat-icon>
             <a [href]="info().desktopAppUrl" target="_blank">
-              Download desktop app
+              {{'Download desktop app' | i18n}}
             </a>
           </div>
         }
@@ -187,6 +188,7 @@ export class NewVersionService {
 export class NewVersionChip {
   readonly info;
   readonly isElectron = getElectronApi() != null;
+  readonly i18n = inject(I18nService);
 
   constructor(private readonly newVersionService: NewVersionService) {
     this.info = this.newVersionService.info;

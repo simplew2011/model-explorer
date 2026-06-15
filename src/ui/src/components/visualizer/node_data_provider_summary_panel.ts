@@ -51,6 +51,7 @@ import {
 } from './common/utils';
 import {InfoPanelService, SortingDirection} from './info_panel_service';
 import {NodeDataProviderExtensionService} from './node_data_provider_extension_service';
+import {I18nPipe} from '../../services/i18n_service';
 import {Paginator} from './paginator';
 import {
   ColorVariable,
@@ -123,6 +124,7 @@ const CHILDREN_STATS = ['Sum %'];
   selector: 'node-data-provider-summary-panel',
   imports: [
     CommonModule,
+    I18nPipe,
     MatIconModule,
     MatProgressSpinnerModule,
     MatTooltipModule,

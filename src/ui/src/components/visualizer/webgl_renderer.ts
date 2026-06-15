@@ -50,6 +50,7 @@ import {MatTooltip, MatTooltipModule} from '@angular/material/tooltip';
 import {setAnchorHref} from 'safevalues/dom';
 import * as three from 'three';
 
+import {I18nPipe} from '../../services/i18n_service';
 import {AppService} from './app_service';
 import {
   GLOBAL_KEY,
@@ -202,6 +203,7 @@ interface RenderGraphOptions {
   imports: [
     CommonModule,
     DragArea,
+    I18nPipe,
     MatIconModule,
     MatMenuModule,
     MatTooltipModule,

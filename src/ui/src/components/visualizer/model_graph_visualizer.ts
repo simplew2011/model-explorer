@@ -20,6 +20,7 @@ import {CommonModule} from '@angular/common';
 import {ChangeDetectionStrategy, Component} from '@angular/core';
 
 import {LOCAL_STORAGE_SERVICE_INJECTION_TOKEN} from '../../common/local_storage_service_interface';
+import {I18nPipe} from '../../services/i18n_service';
 import {AppService} from './app_service';
 import {BenchmarkRunner} from './benchmark_runner';
 import {LocalStorageService} from './local_storage_service';
@@ -37,7 +38,7 @@ import {WorkerService} from './worker_service';
 @Component({
   standalone: true,
   selector: 'model-graph-visualizer',
-  imports: [BenchmarkRunner, CommonModule, TitleBar, SplitPanesContainer],
+  imports: [BenchmarkRunner, CommonModule, I18nPipe, TitleBar, SplitPanesContainer],
   templateUrl: './model_graph_visualizer.ng.html',
   styleUrls: ['./model_graph_visualizer.scss'],
   host: {

@@ -29,6 +29,7 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatDialog, MatDialogModule} from '@angular/material/dialog';
 import {MatIconModule} from '@angular/material/icon';
 import {MatTooltipModule} from '@angular/material/tooltip';
+import {I18nPipe} from '../../services/i18n_service';
 import {NodeStylerDialog} from './node_styler_dialog';
 import {NodeStylerService} from './node_styler_service';
 
@@ -40,6 +41,7 @@ import {NodeStylerService} from './node_styler_service';
   selector: 'node-styler',
   imports: [
     CommonModule,
+    I18nPipe,
     MatButtonModule,
     MatDialogModule,
     MatIconModule,

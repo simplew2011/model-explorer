@@ -31,12 +31,13 @@ import {AppService} from './app_service';
 import {EXPORT_SELECTED_NODES_CMD} from './common/consts';
 import {exportToResource} from './common/utils';
 import {SubgraphSelectionService} from './subgraph_selection_service';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 
 /** A component to show actions for selected nodes. */
 @Component({
   standalone: true,
   selector: 'selection-panel',
-  imports: [CommonModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, I18nPipe, MatButtonModule, MatIconModule],
   templateUrl: './selection_panel.ng.html',
   styleUrls: ['./selection_panel.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -48,12 +49,14 @@ export class SelectionPanel {
 
   readonly selectedNodeCountLabel = computed(() => {
     const count = this.subgraphSelectionService.selectedNodeCount();
-    return `${count} node${count === 1 ? '' : 's'}`;
+    const suffix = count === 1 ? this.i18n.translate('node') : this.i18n.translate('nodes');
+    return `${count} ${suffix}`;
   });
 
   constructor(
     private readonly appService: AppService,
     private readonly subgraphSelectionService: SubgraphSelectionService,
+    readonly i18n: I18nService,
   ) {
     this.hasSelectedNodes = this.subgraphSelectionService.hasSelectedNodes;
   }

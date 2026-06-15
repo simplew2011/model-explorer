@@ -19,7 +19,7 @@ limitations under the License.
 <div class="container">
   <div class="input-container">
     <mat-icon class="search">search</mat-icon>
-    <input placeholder="Search nodes/layers by regex"
+    <input [placeholder]="'Search nodes/layers by regex' | i18n"
         #searchInput
         [formControl]="curSearchText">
     <div class="btn-clear-container" *ngIf="showClearButton"
@@ -72,28 +72,27 @@ limitations under the License.
         </io-tree>
       } @else {
         <div class="empty-results">
-          No matching results
+          {{'No matching results' | i18n}}
         </div>
       }
     </div>
     <div class="footer">
       <mat-icon>tips_and_updates</mat-icon>
-      Click to locate node. Alt+Click to locate and select node.
+      {{'Click to locate node. Alt+Click to locate and select node.' | i18n}}
     </div>
   </div>
 
   <div class="no-matches" *ngIf="showNoMatches">
-    No matching results
+    {{'No matching results' | i18n}}
   </div>
 </div>
 
 <ng-template #helpPopup>
   <div class="model-explorer-search-help-popup">
-    Use regex(es) to match nodes by label, attributes, input/output node label,
-    and input/output metadata. Regexes separated by spaces are combined using the logical AND.
+    {{'Use regex(es) to match nodes by label, attributes, input/output node label, and input/output metadata. Regexes separated by spaces are combined using the logical AND.' | i18n}}
     <br>
     <br>
-    For attributes and I/O metadata, regex will try to match 
+    {{'For attributes and I/O metadata, regex will try to match' | i18n}}
     <span class="code">{{'{'}}key{{'}'}}:{{'{'}}value{{'}'}}</span> or
     <span class="code">{{'{'}}key{{'}'}}={{'{'}}value{{'}'}}</span>.
     <br>

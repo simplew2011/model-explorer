@@ -17,8 +17,10 @@
  */
 
 import {CommonModule} from '@angular/common';
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {MatIconModule} from '@angular/material/icon';
+
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 
 /**
  * The welcome card on homepage.
@@ -26,8 +28,10 @@ import {MatIconModule} from '@angular/material/icon';
 @Component({
   selector: 'welcome-card',
   standalone: true,
-  imports: [CommonModule, MatIconModule],
+  imports: [CommonModule, I18nPipe, MatIconModule],
   templateUrl: './welcome_card.ng.html',
   styleUrls: ['./welcome_card.scss'],
 })
-export class WelcomeCard {}
+export class WelcomeCard {
+  readonly i18n = inject(I18nService);
+}

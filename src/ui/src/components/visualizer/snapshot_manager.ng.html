@@ -17,7 +17,6 @@ limitations under the License.
 -->
 
 <div class="container">
-  <!-- The button to take snapshot -->
   <div class="mat-icon-container take-snapshot"
       [bubble]="help"
       [overlaySize]="helpPopupSize"
@@ -30,13 +29,12 @@ limitations under the License.
   <ng-template #help>
     <div class="model-explorer-help-popup">
       @if (disableAddSnapshotButton) {
-        Maximum state count reached
+        {{'Maximum state count reached' | i18n}}
       } @else {
-        Save the current graph state
+        {{'Save the current graph state' | i18n}}
       }
       <div class="description">
-        The saved state can be restored by clicking the corresponding state number.
-        You can save up to 9 states.
+        {{'The saved state can be restored by clicking the corresponding state number. You can save up to 9 states.' | i18n}}
       </div>
     </div>
   </ng-template>
@@ -57,11 +55,11 @@ limitations under the License.
       <ng-template #snapshotPopup>
         <div class="model-explorer-snapshot-popup">
           <div class="info-row">
-            <div>Shortcut key: {{i+1}}</div>
+            <div>{{'Shortcut key:' | i18n}} {{i+1}}</div>
             <div class="icon-container delete"
                 (click)="handleClickDeleteSnapshot(i)">
               <mat-icon>delete</mat-icon>
-              Delete
+              {{'Delete' | i18n}}
             </div>
           </div>
           <canvas

@@ -35,6 +35,7 @@ import {MatTooltipModule} from '@angular/material/tooltip';
 import {LOCAL_STORAGE_SERVICE_INJECTION_TOKEN} from '../../common/local_storage_service_interface';
 import {Bubble} from '../bubble/bubble';
 import {BubbleClick} from '../bubble/bubble_click';
+import {I18nPipe} from '../../services/i18n_service';
 import {AppService} from './app_service';
 import {ProcessedEdgeOverlay} from './common/edge_overlays';
 import {EdgeOverlaysService} from './edge_overlays_service';
@@ -60,6 +61,7 @@ interface OverlayItem {
     Bubble,
     BubbleClick,
     CommonModule,
+    I18nPipe,
     MatButtonModule,
     MatIconModule,
     MatTooltipModule,

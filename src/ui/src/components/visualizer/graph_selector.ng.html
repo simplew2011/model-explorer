@@ -29,20 +29,20 @@ limitations under the License.
       <div class="selector-label-content">
         <div class="option-label">{{selectedGraph.value?.id || '-'}}</div>
         <div class="node-count-label" *ngIf="selectedGraph.value">
-          {{selectedGraphNodeCount}} nodes
+          {{selectedGraphNodeCount}} {{'nodes' | i18n}}
         </div>
       </div>
       <div class="triangle">▼</div>
     </div>
   </div>
 
-  <div class="mat-icon-container" matTooltip="Download processed graphs json"
+  <div class="mat-icon-container" [matTooltip]="'Download processed graphs json' | i18n"
       (click)="handleClickDownloadGraphJson()">
     <mat-icon>download</mat-icon>
   </div>
 
   @if (enableExportToResource) {
-    <div class="mat-icon-container" matTooltip="Export to resource"
+    <div class="mat-icon-container" [matTooltip]="'Export to resource' | i18n"
         (click)="handleClickExportGraphJsonToResource()">
       <mat-icon>drive_folder_upload</mat-icon>
     </div>
@@ -53,7 +53,7 @@ limitations under the License.
     label can open the dropdown menu provided by this mat-select.
   -->
   <mat-form-field class="select-form">
-    <mat-label>Select an option</mat-label>
+    <mat-label>{{'Select an option' | i18n}}</mat-label>
     <mat-select color="primary" panelClass="graph-selector-panel"
         [formControl]="selectedGraph"
         (selectionChange)="handleGraphSelected()"
@@ -61,7 +61,7 @@ limitations under the License.
       <mat-optgroup class="graph-search-optgroup"
           *ngIf="graphsCount() > 1">
         <mat-option>
-          <input placeholder="Filter graphs" #input
+          <input [placeholder]="'Filter graphs' | i18n" #input
               (click)="$event.stopPropagation()"
               (keydown.space)="$event.stopPropagation()"
               (input)="handleFilterTextChanged(input.value)">
@@ -77,13 +77,13 @@ limitations under the License.
             <div class="option-container">
               <div class="option-label">{{graphItem.id}}</div>
               <div class="node-count-label">
-                {{graphItem.nonHiddenNodeCount}} nodes
+                {{graphItem.nonHiddenNodeCount}} {{'nodes' | i18n}}
               </div>
             </div>
             <!-- Button for opening this graph in a split pane. -->
             <div class="action-button"
                 *ngIf="showOpenInSplitPane"
-                matTooltip="Open in split pane"
+                [matTooltip]="'Open in split pane' | i18n"
                 matTooltipPosition="right"
                 (click)="handleClickOpenInSplitPane($event, graphItem)">
               <div class="block-container">

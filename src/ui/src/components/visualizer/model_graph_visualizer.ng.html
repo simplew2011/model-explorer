@@ -32,7 +32,7 @@ limitations under the License.
     <!-- Main content. -->
     <div class="main">
       @if (hasNoGraphs) {
-        <div class="no-graphs-message">No graphs</div>
+        <div class="no-graphs-message">{{'No graphs' | i18n}}</div>
       } @else {
         <split-panes-container></split-panes-container>
       }

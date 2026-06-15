@@ -28,7 +28,7 @@ limitations under the License.
             <div class="e">E</div>
           </div>
           <input class="regex common-input" #queryInput
-              placeholder="Regex"
+              [placeholder]="'Regex' | i18n"
               [value]="query.queryRegex"
               (change)="handleRegexQueryChanged(queryIndex, queryInput.value)">
           <div class="targets-container">
@@ -44,22 +44,22 @@ limitations under the License.
         }
         @case (NodeQueryType.ATTR_VALUE_RANGE) {
           <div class="model-explorer-attr-value-range-icon"
-              matTooltip="Attribute value range"
+              [matTooltip]="'Attribute value range' | i18n"
               matTooltipPosition="left">
             [··]
           </div>
           <div class="attrs-value-range-container">
-            <input class="common-input attr-name" placeholder="Attr name"
+            <input class="common-input attr-name" [placeholder]="'Attr name' | i18n"
                 [value]="query.attrName"
                 #inputAttrName
                 (change)="handleAttrValueRangeQueryChanged(queryIndex, inputAttrName.value.trim(), inputMin.value.trim(), inputMax.value.trim())">
             <div class="colon">:</div>
-            <input class="common-input min" placeholder="min"
+            <input class="common-input min" [placeholder]="'min' | i18n"
                 [value]="getAttrValueRangeString(query.min)"
                 #inputMin
                 (change)="handleAttrValueRangeQueryChanged(queryIndex, inputAttrName.value.trim(), inputMin.value.trim(), inputMax.value.trim())">
             <div class="to">,</div>
-            <input class="common-input max" placeholder="max"
+            <input class="common-input max" [placeholder]="'max' | i18n"
                 [value]="getAttrValueRangeString(query.max)"
                 #inputMax
                 (change)="handleAttrValueRangeQueryChanged(queryIndex, inputAttrName.value.trim(), inputMin.value.trim(), inputMax.value.trim())">
@@ -67,7 +67,7 @@ limitations under the License.
         }
         @case (NodeQueryType.NODE_TYPE) {
           <div class="model-explorer-node-type-icon"
-              matTooltip="Node type"
+              [matTooltip]="'Node type' | i18n"
               matTooltipPosition="left">
             <mat-icon>device_hub</mat-icon>
           </div>
@@ -83,7 +83,7 @@ limitations under the License.
       }
       @if (getShowDeleteQueryButton(query)) {
         <div class="icon-container delete"
-            matTooltip="Delete query"
+            [matTooltip]="'Delete query' | i18n"
             matTooltipPosition="right"
             (click)="handleDeleteQuery(queryIndex)">
           <mat-icon>delete</mat-icon>
@@ -93,7 +93,7 @@ limitations under the License.
   }
   <div class="btn-add-query" [matMenuTriggerFor]="menu">
     <mat-icon>add</mat-icon>
-    Add query
+    {{'Add query' | i18n}}
   </div>
   <mat-menu #menu="matMenu" class="model-explorer-add-query-menu">
     @for (option of allQueryTypes; track option.type) {

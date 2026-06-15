@@ -32,18 +32,18 @@ limitations under the License.
 
 <ng-template #help>
   <div class="model-explorer-help-popup">
-    Show custom edge overlays on graph
+    {{'Show custom edge overlays on graph' | i18n}}
   </div>
 </ng-template>
 
 <ng-template #edgeOverlaysPopup>
   <div class="model-explorer-edge-overlays-popup">
     <div class="label">
-      <div>Edge overlays</div>
+      <div>{{'Edge overlays' | i18n}}</div>
       <div class="right-wrapper">
         <a href="https://github.com/google-ai-edge/model-explorer/wiki/2.-User-Guide#edge-overlays"
             target="_blank">
-          Guide
+          {{'Guide' | i18n}}
         </a>
         <div class="icon-container close" bubbleClose>
           <mat-icon>close</mat-icon>
@@ -55,7 +55,7 @@ limitations under the License.
     <div class="loaded-overlays-container">
       @if (overlaysSets().length === 0) {
         <div class="no-overlays-label">
-          No loaded edge overlays
+          {{'No loaded edge overlays' | i18n}}
         </div>
       } @else {
         @for (overlaySet of overlaysSets(); track overlaySet.id) {
@@ -76,7 +76,7 @@ limitations under the License.
                   </label>
                   @if (overlay.selected) {
                     <div class="view-label" (click)="handleClickViewOverlay(overlay)">
-                      View
+                      {{'View' | i18n}}
                     </div>
                   }
                 </div>
@@ -87,12 +87,12 @@ limitations under the License.
                         [disabled]="!overlay.selected"
                         [checked]="overlay.processedOverlay.showEdgesConnectedToSelectedNodeOnly"
                         (change)="toggleShowEdgesConnectedToSelectedNode(overlay)"/>
-                    Only show edges connected to selected node
+                    {{'Only show edges connected to selected node' | i18n}}
                   </label>
                   @if (overlay.processedOverlay.showEdgesConnectedToSelectedNodeOnly) {
                     <div class="max-hops-container">
                       <div class="max-hops-label">
-                        Maximum hops:
+                        {{'Maximum hops:' | i18n}}
                       </div>
                       <input type="number" min="1"
                           [disabled]="!overlay.selected"
@@ -110,11 +110,11 @@ limitations under the License.
 
     <!-- Buttons to load the json -->
     <div class="upload-container">
-      <div class="description">Load from computer</div>
+      <div class="description">{{'Load from computer' | i18n}}</div>
       <button class="upload-json-file-button upload"
           mat-flat-button color="primary"
           (click)="input.click()">
-        Upload
+        {{'Upload' | i18n}}
       </button>
     </div>
     <input class="upload-json-file-input"

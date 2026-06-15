@@ -20,13 +20,13 @@ limitations under the License.
   <div class="content"
       [class.no-models]="modelItems.length === 0">
     <div class="title">
-      Select Models
+      {{'Select Models' | i18n}}
     </div>
 
     <div class="description-container">
       <div class="description">
-        Select models from your comupter or enter the file paths directly (up to 10 in total).<br>
-        Built-in model formats:
+        {{'Select models from your comupter or enter the file paths directly (up to 10 in total).' | i18n}}<br>
+        {{'Built-in model formats:' | i18n}}
         <a href="https://www.tensorflow.org/" target="_blank">TF</a> (.pb, .pbtxt, .graphdef),
         <a href="https://www.tensorflow.org/lite" target="_blank">TFLite</a> (.tflite),
         <a href="https://www.tensorflow.org/js" target="_blank">TFJS</a> (.json),
@@ -44,7 +44,7 @@ limitations under the License.
         <div class="custom-extensions">
           <div class="section-title">
             <mat-icon>extension</mat-icon>
-            Loaded custom extensions:
+            {{'Loaded custom extensions:' | i18n}}
           </div>
           <ul>
             @for (extension of customAdapterExtensions(); track extension) {
@@ -99,7 +99,7 @@ limitations under the License.
             </mat-option>
           }
         </mat-autocomplete>
-        <input [placeholder]="modelPathInputPlaceholder"
+        <input placeholder="{{'Absolute file paths (recommended for large models)' | i18n}}"
             #modelPathInput
             [formControl]="curFilePath"
             [matAutocomplete]="auto"
@@ -107,13 +107,13 @@ limitations under the License.
         <button class="btn-add-model-path" mat-raised-button
             [disabled]="disableAddEnteredModelPathButton || loading()"
             (click)="handleClickAddEnteredModelPath()">
-          Add
+          {{'Add' | i18n}}
         </button>
       </div>
 
       <!-- Or -->
       @if (!internalColab) {
-        <div class="or-label">or</div>
+        <div class="or-label">{{'or' | i18n}}</div>
       }
 
       <!-- Upload button -->
@@ -123,7 +123,7 @@ limitations under the License.
             class="btn-upload"
             (click)="uploadInput.click()"
             [disabled]="hasReachedMaxModelsCount || loading()">
-          Select from your computer
+          {{'Select from your computer' | i18n}}
         </button>
       }
       <input class="upload-input" type="file" multiple #uploadInput
@@ -133,7 +133,7 @@ limitations under the License.
     <!-- Warning message when maximum models count has been reached. -->
     @if (hasReachedMaxModelsCount) {
       <div class="model-count-warning">
-        You have selected maximum number of models
+        {{'You have selected maximum number of models' | i18n}}
       </div>
     }
 
@@ -143,11 +143,11 @@ limitations under the License.
         <table>
           <thead>
             <tr>
-              <th class="model-name-col">Model name</th>
-              <th>Status</th>
+              <th class="model-name-col">{{'Model name' | i18n}}</th>
+              <th>{{'Status' | i18n}}</th>
               <th>
                 <div class="adapter-header">
-                  Adapter
+                  {{'Adapter' | i18n}}
                   <div class="icon-container"
                       [bubble]="adapterHelp"
                       [overlayPositions]="adapterHelpPopupPosition"
@@ -156,7 +156,7 @@ limitations under the License.
                   </div>
                 </div>
               </th>
-              <th>Delete</th>
+              <th>{{'Delete' | i18n}}</th>
             </tr>
           </thead>
           <tbody>
@@ -219,7 +219,7 @@ limitations under the License.
                   </div>
                 } @else {
                   <div class="unsupported-model-format-msg">
-                    Unsupported model format
+                    {{'Unsupported model format' | i18n}}
                   </div>
                 }
               </td>
@@ -248,12 +248,12 @@ limitations under the License.
           (click)="handleDeselectAllModels()">
           <mat-icon>close</mat-icon>
         </button>
-        {{selectedModelsCount}} selected
+        {{selectedModelsCount}} {{'selected' | i18n}}
       </div>
       <button mat-flat-button class="btn-view-models" color="primary"
           (click)="handleClickViewSelectedModels()"
           [disabled]="selectedModelsCount === 0 || loading()">
-        View selected models
+        {{'View selected models' | i18n}}
       </button>
     </div>
   }
@@ -262,20 +262,16 @@ limitations under the License.
 <ng-template #externalMlirHelp>
   <div class="model-explorer-model-format-help-popup">
     <div>
-      Support TF, TFL, StableHLO, Shardy, and TOSA dialect.
+      {{'Support TF, TFL, StableHLO, Shardy, and TOSA dialect.' | i18n}}
     </div>
   </div>
 </ng-template>
 
 <ng-template #adapterHelp>
   <div class="model-explorer-adapter-help-popup">
-    <span class="bold">Adapters</span> transform model files into an intermediate format
-    that Model Explorer can understand and visualize. For certain model types, multiple
-    adapters may exist, offering different transformation approaches.
-    The "default" adapter should cover the majority of common scenarios.
+    <span class="bold">{{'Adapters transform model files into an intermediate format that Model Explorer can understand and visualize. For certain model types, multiple adapters may exist, offering different transformation approaches. The "default" adapter should cover the majority of common scenarios.' | i18n}}</span>
     <br>
     <br>
-    You can also create your own <span class="bold">adapter extensions</span> to add
-    support for more model formats. See <a href="https://github.com/google-ai-edge/model-explorer/wiki/6.-Develop-Adapter-Extension" target="_blank">this guide</a> for instructions.
+    {{'You can also create your own adapter extensions to add support for more model formats.' | i18n}}
   </div>
 </ng-template>

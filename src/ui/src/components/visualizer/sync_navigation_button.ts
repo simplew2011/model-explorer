@@ -37,6 +37,7 @@ import {MatTooltipModule} from '@angular/material/tooltip';
 import {LOCAL_STORAGE_SERVICE_INJECTION_TOKEN} from '../../common/local_storage_service_interface';
 import {Bubble} from '../bubble/bubble';
 import {BubbleClick} from '../bubble/bubble_click';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 
 import {AppService} from './app_service';
 import {
@@ -56,6 +57,7 @@ const LOCAL_STORAGE_KEY_MATCH_NODE_ID_HIGHLIGHT_DIFFS =
     Bubble,
     BubbleClick,
     CommonModule,
+    I18nPipe,
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
@@ -71,6 +73,7 @@ export class SyncNavigationButton {
 
   private readonly appService = inject(AppService);
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
+  private readonly i18n = inject(I18nService);
   private readonly localStorageService = inject(
     LOCAL_STORAGE_SERVICE_INJECTION_TOKEN,
   );
@@ -162,7 +165,7 @@ export class SyncNavigationButton {
   }
 
   getModeLabel(mode: SyncNavigationMode): string {
-    return SYNC_NAVIGATION_MODE_LABELS[mode];
+    return this.i18n.translate(SYNC_NAVIGATION_MODE_LABELS[mode]);
   }
 
   handleClickUpload(input: HTMLInputElement) {

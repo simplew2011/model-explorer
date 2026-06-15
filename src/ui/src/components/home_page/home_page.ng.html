@@ -26,35 +26,35 @@ limitations under the License.
   <div class="title" [class.hide]="loadedGraphCollections() != null || benchmark">
     <div (click)="handleClickTitle(true)" class="name">
       <me-logo></me-logo>
-      Model Explorer
+      {{'Model Explorer' | i18n}}
       <new-version-chip></new-version-chip>
     </div>
     <div class="icons-container">
-      <button mat-icon-button aria-label="settings" matTooltip="Advanced settings"
+      <button mat-icon-button aria-label="settings" [matTooltip]="'Advanced settings' | i18n"
           (click)="handleClickSettings()">
         <mat-icon>settings</mat-icon>
       </button>
       <a href="https://github.com/google-ai-edge/model-explorer" target="_blank">
-        <button mat-icon-button aria-label="doc" matTooltip="GitHub">
+        <button mat-icon-button aria-label="doc" [matTooltip]="'GitHub' | i18n">
           <mat-icon>article</mat-icon>
         </button>
       </a>
       <a href="https://github.com/google-ai-edge/model-explorer/issues" target="_blank">
         <button mat-icon-button aria-label="bug"
-            matTooltip="File issue or feature request">
+            [matTooltip]="'File issue or feature request' | i18n">
           <mat-icon>bug_report</mat-icon>
         </button>
       </a>
       <ng-container *ngTemplateOutlet="themePicker">
       </ng-container>
 
-      <button mat-icon-button aria-label="about" matTooltip="About"
+      <button mat-icon-button aria-label="about" [matTooltip]="'About' | i18n"
           [matMenuTriggerFor]="menu">
         <mat-icon>info_outline</mat-icon>
       </button>
       <mat-menu #menu="matMenu">
         <button mat-menu-item (click)="handleClickShowThirdPartyLibraries()">
-          Open source libraries
+          {{'Open source libraries' | i18n}}
         </button>
         <div class="model-explorer-version">v{{runningVersion()}}</div>
       </mat-menu>
@@ -68,7 +68,7 @@ limitations under the License.
     @if (showWelcomeCard) {
       <div class="welcome-card-container">
         <welcome-card></welcome-card>
-        <div class="icon-container" matTooltip="Dismiss" (click)="handleClickDismissWelcomeCard()">
+        <div class="icon-container" [matTooltip]="'Dismiss' | i18n" (click)="handleClickDismissWelcomeCard()">
           <mat-icon>close</mat-icon>
         </div>
       </div>
@@ -90,12 +90,7 @@ limitations under the License.
   </div>
 
   @if (loadedGraphCollections() == null && !benchmark) {
-    <div class="utos">The
-      <a href="https://policies.google.com/terms?hl=en-US#toc-intro" target="_blank">
-        Google Terms of Service
-      </a>
-      apply to your use of this offering
-    </div>
+    <div class="utos">{{'The Google Terms of Service apply to your use of this offering' | i18n}}</div>
   }
 
   <model-graph-visualizer
@@ -114,7 +109,7 @@ limitations under the License.
       (syncNavigationModeChanged)="handleSyncNavigationModeChanged($event)">
     <div class="btns-container">
       <div class="btns-container-external">
-        <button mat-icon-button aria-label="settings" matTooltip="Advanced settings"
+        <button mat-icon-button aria-label="settings" [matTooltip]="'Advanced settings' | i18n"
             (click)="handleClickSettings(true)">
           <mat-icon>settings</mat-icon>
         </button>
@@ -125,14 +120,14 @@ limitations under the License.
   </model-graph-visualizer>
 
   <div class="dragover-overlay">
-    <div class="msg">Drop to add model files</div>
+    <div class="msg">{{'Drop to add model files' | i18n}}</div>
   </div>
 </div>
 
 <ng-template #themePicker>
   <button mat-icon-button aria-label="theme"
       class="theme-picker-btn"
-      matTooltip="Switch theme"
+      [matTooltip]="'Switch theme' | i18n"
       [matMenuTriggerFor]="themeMenu">
     <mat-icon>{{themeIcon()}}</mat-icon>
   </button>
@@ -143,7 +138,7 @@ limitations under the License.
           [class.selected]="item.themePreference === curThemePreference()"
           (click)="handleClickTheme(item.themePreference)">
         <mat-icon>{{item.icon}}</mat-icon>
-        {{item.label}}
+        {{item.label | i18n}}
       </button>
     }
   </mat-menu>

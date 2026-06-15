@@ -39,6 +39,7 @@ import {MatTooltipModule} from '@angular/material/tooltip';
 import {combineLatest, fromEvent} from 'rxjs';
 import {takeUntil} from 'rxjs/operators';
 import {Bubble} from '../bubble/bubble';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 import {AppService} from './app_service';
 import {Pane} from './common/types';
 import {
@@ -65,6 +66,7 @@ interface ProcessingTask {
   imports: [
     Bubble,
     CommonModule,
+    I18nPipe,
     MatIconModule,
     MatProgressSpinnerModule,
     MatTooltipModule,
@@ -107,6 +109,7 @@ export class SplitPanesContainer implements AfterViewInit {
     private readonly changeDetectorRef: ChangeDetectorRef,
     private readonly appService: AppService,
     private readonly destroyRef: DestroyRef,
+    private readonly i18n: I18nService,
     private readonly syncNavigationService: SyncNavigationService,
     private readonly workerService: WorkerService,
   ) {
@@ -250,7 +253,11 @@ export class SplitPanesContainer implements AfterViewInit {
   }
 
   getProcessingTasksForPane(paneId: string): ProcessingTask[] {
-    return this.processingTasks[paneId] || [];
+    const tasks = this.processingTasks[paneId] || [];
+    return tasks.map(task => ({
+      ...task,
+      label: this.i18n.translate(task.label),
+    }));
   }
 
   getProgressPct(paneId: string): number {

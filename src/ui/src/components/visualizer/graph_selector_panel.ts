@@ -30,6 +30,7 @@ import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatIconModule} from '@angular/material/icon';
 import {MatSelectModule} from '@angular/material/select';
 import {MatTooltipModule} from '@angular/material/tooltip';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 import {AppService} from './app_service';
 import {GraphCollectionItem, GraphItem} from './graph_selector';
 import {MENU_ANIMATIONS} from './ui_utils';
@@ -44,6 +45,7 @@ const DEFAULT_PADDING_LEFT = 24;
   selector: 'graph-selector-panel',
   imports: [
     CommonModule,
+    I18nPipe,
     MatFormFieldModule,
     MatIconModule,
     MatSelectModule,
@@ -71,10 +73,14 @@ export class GraphSelectorPanel {
 
   private curFilterText = '';
 
-  constructor(private readonly appService: AppService) {}
+  constructor(
+    private readonly appService: AppService,
+    private readonly i18n: I18nService,
+  ) {}
 
   getGraphNonHiddenNodeCountLabel(count: number): string {
-    return `${count} node${count === 1 ? '' : 's'}`;
+    const suffix = count === 1 ? this.i18n.translate('node') : this.i18n.translate('nodes');
+    return `${count} ${suffix}`;
   }
 
   handleSelectGraph(graphItem: GraphItem) {

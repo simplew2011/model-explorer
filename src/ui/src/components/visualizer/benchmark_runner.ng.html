@@ -19,29 +19,29 @@ limitations under the License.
 <div class="container">
   <div class="title">
     <me-logo></me-logo>
-    Model Explorer Benchmark Test
+    {{'Model Explorer Benchmark Test' | i18n}}
   </div>
   @if (!modelGraph) {
     <div class="form">
       <div class="row">
-        <div class="label">Node count</div>
+        <div class="label">{{'Node count' | i18n}}</div>
         <input type="text" [formControl]="curNodeCount">
       </div>
       <div class="row">
-        <div class="label">Edge count</div>
+        <div class="label">{{'Edge count' | i18n}}</div>
         <input type="text" [formControl]="curEdgeCount">
       </div>
       <div class="row">
-        <div class="label">Colorize</div>
+        <div class="label">{{'Colorize' | i18n}}</div>
         <input type="checkbox" [formControl]="curColorize">
       </div>
       @if (!generating)  {
         <button mat-flat-button color="primary"
             (click)="handleClickStart()">
-          Start
+          {{'Start' | i18n}}
         </button>
       } @else {
-        <div class="gen-msg">Generating graph. Please wait...</div>
+        <div class="gen-msg">{{'Generating graph. Please wait...' | i18n}}</div>
       }
     </div>
   } @else {

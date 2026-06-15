@@ -62,26 +62,26 @@ limitations under the License.
     <div class="model-explorer-menu-item-with-icon expand-all"
         (click)="handleClickExpandAll(hoveredNodeIdWhenClickingMoreActions)">
       <mat-icon>unfold_more_double</mat-icon>
-      Expand layer & all sub-layers
+      {{'Expand layer & all sub-layers' | i18n}}
     </div>
     @if (getShowCollapseAllButton(hoveredNodeIdWhenClickingMoreActions)) {
       <div class="model-explorer-menu-item-with-icon collapse-all"
           (click)="handleClickCollapseAll(hoveredNodeIdWhenClickingMoreActions)">
         <mat-icon>unfold_less_double</mat-icon>
-        Collapse layer & all sub-layers
+        {{'Collapse layer & all sub-layers' | i18n}}
       </div>
     }
     @if (showOpenInPopupButton) {
       <div class="model-explorer-menu-item-with-icon open-in-popup"
           (click)="handleClickOpenGroupNodeInPopup($event, hoveredNodeIdWhenClickingMoreActions)">
         <mat-icon>open_in_new</mat-icon>
-        Open layer in popup
+        {{'Open layer in popup' | i18n}}
       </div>
     }
     <div class="model-explorer-menu-item-with-icon open-in-popup"
         (click)="handleClickDownloadGroupNode(hoveredNodeIdWhenClickingMoreActions)">
       <mat-icon>download</mat-icon>
-      Download layer's JSON graph
+      {{'Download layer\'s JSON graph' | i18n}}
     </div>
   </mat-menu>
 
@@ -135,7 +135,7 @@ limitations under the License.
       </div>
     }
     <div class="model-explorer-alt-click-info">
-      Alt-click to open in split pane
+      {{'Alt-click to open in split pane' | i18n}}
     </div>
   </mat-menu>
 

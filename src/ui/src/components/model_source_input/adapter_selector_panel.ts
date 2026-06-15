@@ -31,6 +31,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatSelectModule} from '@angular/material/select';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {type AdapterExtension} from '../../common/types';
+import {I18nPipe} from '../../services/i18n_service';
 
 /**
  * The panel to show for selecting a adapter.
@@ -40,6 +41,7 @@ import {type AdapterExtension} from '../../common/types';
   selector: 'adapter-selector-panel',
   imports: [
     CommonModule,
+    I18nPipe,
     MatFormFieldModule,
     MatIconModule,
     MatSelectModule,

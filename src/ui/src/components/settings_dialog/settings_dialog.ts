@@ -18,7 +18,7 @@
 
 import {ConnectedPosition, OverlaySizeConfig} from '@angular/cdk/overlay';
 import {CommonModule} from '@angular/common';
-import {ChangeDetectionStrategy, Component, Inject} from '@angular/core';
+import {ChangeDetectionStrategy, Component, Inject, inject} from '@angular/core';
 import {MatButtonModule} from '@angular/material/button';
 import {MAT_DIALOG_DATA, MatDialogModule} from '@angular/material/dialog';
 import {MatIconModule} from '@angular/material/icon';
@@ -31,6 +31,7 @@ import {
   SettingType,
 } from '../../services/settings_service';
 import {Bubble} from '../bubble/bubble';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 
 /** Data for the settings dialog. */
 export interface SettingsDialogData {
@@ -47,6 +48,7 @@ export interface SettingsDialogData {
   imports: [
     Bubble,
     CommonModule,
+    I18nPipe,
     MatButtonModule,
     MatDialogModule,
     MatIconModule,
@@ -78,6 +80,7 @@ export class SettingsDialog {
   readonly allSettings: Array<Setting[]>;
 
   private readonly data: SettingsDialogData;
+  readonly i18n = inject(I18nService);
 
   constructor(
     readonly settingsService: SettingsService,
@@ -110,5 +113,17 @@ export class SettingsDialog {
       setting.defaultValue as number,
       setting.key,
     );
+  }
+
+  handleLanguageToggle(checked: boolean) {
+    this.i18n.setLocale(checked ? 'zh' : 'en');
+  }
+
+  getLanguageLabel(): string {
+    return this.i18n.translate('Display language');
+  }
+
+  getLanguageHelp(): string {
+    return this.i18n.translate('Switch the interface display language between English and Chinese.');
   }
 }

@@ -22,9 +22,9 @@ limitations under the License.
     cdkDragHandle
     class="title-container">
   <!-- title -->
-  <div class="title">Node styler</div>
+  <div class="title">{{'Node styler' | i18n}}</div>
   <div class="description">
-    Use the buttons below to apply styling rules to this graph
+    {{'Use the buttons below to apply styling rules to this graph' | i18n}}
   </div>
 </div>
 
@@ -35,7 +35,7 @@ limitations under the License.
       <thead>
         <th class="query">
           <div class="query-header-container">
-            Queries to match nodes
+            {{'Queries to match nodes' | i18n}}
             <div class="icon-container"
                 [bubble]="helpQuery"
                 [overlaySize]="helpPopupSize"
@@ -44,13 +44,12 @@ limitations under the License.
             </div>
             <ng-template #helpQuery>
               <div class="model-explorer-help-popup">
-                Rules use your defined queries to match nodes for styling. All queries within a
-                rule are connected with <span class="bold">AND</span> logic.
+                {{'Rules use your defined queries to match nodes for styling. All queries within a rule are connected with AND logic.' | i18n}}
               </div>
             </ng-template>
           </div>
         </th>
-        <th class="styles">Styles to apply</th>
+        <th class="styles">{{'Styles to apply' | i18n}}</th>
         <th class="action-btns"></th>
       </thead>
       <tbody>
@@ -74,7 +73,7 @@ limitations under the License.
                   </div>
                 } @else if (panesCount === 2) {
                   <div class="node-list-viewer-container">
-                    <div class="label">Left pane</div>
+                    <div class="label">{{'Left pane' | i18n}}</div>
                     <node-list-viewer
                         [nodes]="getMatchedNodes(ruleIndex, 0)"
                         [rendererId]="leftPaneRendererId"
@@ -82,7 +81,7 @@ limitations under the License.
                     </node-list-viewer>
                   </div>
                   <div class="node-list-viewer-container">
-                    <div class="label">Right pane</div>
+                    <div class="label">{{'Right pane' | i18n}}</div>
                     <node-list-viewer
                         [nodes]="getMatchedNodes(ruleIndex, 1)"
                         [rendererId]="rightPaneRendererId"
@@ -140,22 +139,22 @@ limitations under the License.
               <div class="action-buttons-container">
                 @if (!first) {
                   <div class="icon-container move-up" (click)="handleMoveUpRule(ruleIndex)"
-                      matTooltip="Move up">
+                      [matTooltip]="'Move up' | i18n">
                     <mat-icon>arrow_upward_alt</mat-icon>
                   </div>
                 }
                 @if (!last) {
                   <div class="icon-container move-down" (click)="handleMoveDownRule(ruleIndex)"
-                      matTooltip="Move down">
+                      [matTooltip]="'Move down' | i18n">
                     <mat-icon>arrow_downward_alt</mat-icon>
                   </div>
                 }
                 <div class="icon-container duplicate-rule" (click)="handleDuplicateRule(ruleIndex)"
-                    matTooltip="Duplicate rule">
+                    [matTooltip]="'Duplicate rule' | i18n">
                   <mat-icon>content_copy</mat-icon>
                 </div>
                 <div class="icon-container delete-rule" (click)="handleDeleteRule(ruleIndex)"
-                    matTooltip="Delete rule">
+                    [matTooltip]="'Delete rule' | i18n">
                   <mat-icon>delete</mat-icon>
                 </div>
               </div>
@@ -167,7 +166,7 @@ limitations under the License.
   }
   @else {
     <div class="no-rules-message">
-      No rules configured. Click the "Add rule" button below to get started.
+      {{'No rules configured. Click the "Add rule" button below to get started.' | i18n}}
     </div>
   }
 </div>
@@ -177,21 +176,21 @@ limitations under the License.
     <button mat-flat-button color="primary" class="action-button add-rule"
         (click)="handleClickAddRule()">
       <mat-icon>add</mat-icon>
-      Add rule
+      {{'Add rule' | i18n}}
     </button>
 
     <!-- Import rules button -->
     <button mat-flat-button color="primary" class="action-button load-rules"
         (click)="input.click()">
       <mat-icon>file_upload</mat-icon>
-      Import rules
+      {{'Import rules' | i18n}}
     </button>
 
     <!-- Export rules button -->
     <button mat-flat-button color="primary" class="action-button save-rules"
         (click)="handleClickExportRules()">
       <mat-icon>file_download</mat-icon>
-      Export rules
+      {{'Export rules' | i18n}}
     </button>
 
     <input class="import-rules-input"
@@ -200,5 +199,5 @@ limitations under the License.
             (change)="handleClickImportRules(input)">
   </div>
 
-  <button mat-button mat-dialog-close class="close">Done</button>
+  <button mat-button mat-dialog-close class="close">{{'Done' | i18n}}</button>
 </div>

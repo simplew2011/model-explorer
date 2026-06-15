@@ -33,6 +33,7 @@ import {MatTooltipModule} from '@angular/material/tooltip';
 
 import {ConfigValue, NodeDataProviderExtension} from '../../common/types';
 import {ExtensionService} from '../../services/extension_service';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 import {OpenInNewTabButton} from '../open_in_new_tab_button/open_in_new_tab_button';
 
 import {AppService} from './app_service';
@@ -58,6 +59,7 @@ let ndpId = 0;
   imports: [
     CommonModule,
     GraphSelector,
+    I18nPipe,
     Logo,
     MatButtonModule,
     MatIconModule,
@@ -83,6 +85,7 @@ export class TitleBar {
   );
   private readonly extensionService = inject(ExtensionService);
   private readonly snackBar = inject(MatSnackBar);
+  readonly i18n = inject(I18nService);
 
   readonly processing = this.appService.processing;
 

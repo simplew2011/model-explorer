@@ -130,7 +130,7 @@ limitations under the License.
             (click)="handleToggleSection(SectionLabel.INPUTS, inputsSectionEle)">
           <mat-icon>{{getSectionToggleIcon(SectionLabel.INPUTS)}}</mat-icon>
         </button>
-        inputs ({{curInputsCount}})
+        {{'inputs' | i18n}} ({{curInputsCount}})
       </div>
       @if (showInputPaginator) {
         <paginator [pageSize]="ioPageSize" [itemsCount]="curInputsCount"
@@ -151,7 +151,7 @@ limitations under the License.
             (click)="handleToggleSection(SectionLabel.OUTPUTS, outputsSectionEle)">
           <mat-icon>{{getSectionToggleIcon(SectionLabel.OUTPUTS)}}</mat-icon>
         </button>
-        outputs ({{curOutputsCount}})
+        {{'outputs' | i18n}} ({{curOutputsCount}})
       </div>
       @if (showOutputPaginator) {
         <paginator [pageSize]="ioPageSize" [itemsCount]="outputItems.length"
@@ -172,7 +172,7 @@ limitations under the License.
             (click)="handleToggleSection(SectionLabel.IDENTICAL_GROUPS, identicalGroupsSectionEle)">
           <mat-icon>{{getSectionToggleIcon(SectionLabel.IDENTICAL_GROUPS)}}</mat-icon>
         </button>
-        Identical layers ({{identicalGroupNodes.length}})
+        {{'Identical layers' | i18n}} ({{identicalGroupNodes.length}})
       </div>
       @if (showIdenticalGroupsPaginator) {
         <paginator [pageSize]="ioPageSize" [itemsCount]="identicalGroupNodes.length"
@@ -193,7 +193,7 @@ limitations under the License.
             (click)="handleToggleSection(SectionLabel.GROUP_INPUTS, groupInputsSectionEle)">
           <mat-icon>{{getSectionToggleIcon(SectionLabel.GROUP_INPUTS)}}</mat-icon>
         </button>
-        layer inputs ({{curGroupInputsCount}})
+        {{'layer inputs' | i18n}} ({{curGroupInputsCount}})
       </div>
       @if (showGroupInputPaginator) {
         <paginator [pageSize]="ioPageSize" [itemsCount]="curGroupInputsCount"
@@ -214,7 +214,7 @@ limitations under the License.
             (click)="handleToggleSection(SectionLabel.GROUP_OUTPUTS, groupOutputsSectionEle)">
           <mat-icon>{{getSectionToggleIcon(SectionLabel.GROUP_OUTPUTS)}}</mat-icon>
         </button>
-        layer outputs ({{curGroupOutputsCount}})
+        {{'layer outputs' | i18n}} ({{curGroupOutputsCount}})
       </div>
       @if (showGroupOutputPaginator) {
         <paginator [pageSize]="ioPageSize" [itemsCount]="curGroupOutputsCount"
@@ -240,7 +240,7 @@ limitations under the License.
 
 <ng-template #namespaceHierarchy let-value="value">
   <div class="values-count-msg">
-    Namespace hierarchy
+    {{'Namespace hierarchy' | i18n}}
   </div>
   <div class="namespace-content">
     @for(ns of splitNamespace(value); track $index) {

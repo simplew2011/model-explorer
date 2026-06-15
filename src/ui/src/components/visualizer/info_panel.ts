@@ -82,6 +82,7 @@ import {
   ColorVariable,
   VisualizerThemeService,
 } from './visualizer_theme_service';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 
 interface InfoSection {
   label: SectionLabel;
@@ -151,6 +152,7 @@ const DEFAULT_WIDTH = 370;
     CommonModule,
     ExpandableInfoText,
     HoverableLabel,
+    I18nPipe,
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
@@ -212,7 +214,9 @@ export class InfoPanel {
   readonly outputMetadataConnectedTo = 'connects to';
   readonly inputMetadataValuesKey = 'values';
   readonly inputMetadataNamespaceKey = 'namespace';
-  readonly locatorTooltip = 'Click: locate\nAlt+click: select';
+  get locatorTooltip(): string {
+    return this.i18n.translate('Click: locate\nAlt+click: select');
+  }
   readonly getNamespaceLabel = getNamespaceLabel;
 
   readonly constValuesPopupSize: OverlaySizeConfig = {
@@ -255,6 +259,7 @@ export class InfoPanel {
     private readonly changeDetectorRef: ChangeDetectorRef,
     private readonly infoPanelService: InfoPanelService,
     private readonly splitPaneService: SplitPaneService,
+    readonly i18n: I18nService,
   ) {
     this.ioPageSize = this.appService.testMode ? 5 : 25;
 
@@ -546,8 +551,8 @@ export class InfoPanel {
 
   getInputOpNodeToggleVisibilityTooltip(nodeId: string): string {
     return this.getInputOpNodeToggleVisible(nodeId)
-      ? 'Click to hide highlight'
-      : 'Click to show highlight';
+      ? this.i18n.translate('Click to hide highlight')
+      : this.i18n.translate('Click to show highlight');
   }
 
   handleToggleOutputVisibility(
@@ -587,8 +592,8 @@ export class InfoPanel {
 
   getOutputToggleVisibilityTooltip(item: OutputItem): string {
     return this.getOutputToggleVisible(item)
-      ? 'Click to hide highlight'
-      : 'Click to show highlight';
+      ? this.i18n.translate('Click to hide highlight')
+      : this.i18n.translate('Click to show highlight');
   }
 
   getInputName(item: InputItem): string {
@@ -610,9 +615,9 @@ export class InfoPanel {
 
   getOutputName(item: OutputItem): string {
     if (item.connectedNodes != null && item.connectedNodes.length > 1) {
-      return 'output';
+      return this.i18n.translate('output');
     }
-    return item.tensorTag === '' ? 'output' : item.tensorTag;
+    return item.tensorTag === '' ? this.i18n.translate('output') : item.tensorTag;
   }
 
   getShowMetadata(metadata: KeyValue): boolean {
@@ -633,7 +638,7 @@ export class InfoPanel {
     if (sectionLabel === SectionLabel.NODE_DATA_PROVIDERS) {
       return this.nodeDataProviderPanelTitle;
     }
-    return sectionLabel;
+    return this.i18n.translate(sectionLabel);
   }
 
   trackByItemIdOrLabel(index: number, item: InfoItem): string {
@@ -700,7 +705,7 @@ export class InfoPanel {
   }
 
   get hideToggleTooltip(): string {
-    return this.hide ? 'Show info panel' : 'Hide info panel';
+    return this.hide ? this.i18n.translate('Show info panel') : this.i18n.translate('Hide info panel');
   }
 
   get hideToggleIconName(): string {
@@ -802,12 +807,12 @@ export class InfoPanel {
     graphSection.items.push(
       {
         section: graphSection,
-        label: 'op node count',
+        label: this.i18n.translate('op node count'),
         value: String(nodeCount),
       },
       {
         section: graphSection,
-        label: 'layer count',
+        label: this.i18n.translate('layer count'),
         value: String(layerCount),
       },
     );
@@ -830,14 +835,14 @@ export class InfoPanel {
     this.sections.push(nodeSection);
 
     // Node op.
-    let label = config?.renameNodeInfoOpNameTo ?? 'op name';
+    let label = config?.renameNodeInfoOpNameTo ?? this.i18n.translate('op name');
     nodeSection.items.push({
       section: nodeSection,
       label,
       value: `${opNode.label}`,
     });
     // Node id.
-    label = 'id';
+    label = this.i18n.translate('id');
     nodeSection.items.push({
       section: nodeSection,
       label,
@@ -846,7 +851,7 @@ export class InfoPanel {
       showOnNode: this.curShowOnOpNodeInfoIds.has(label),
     });
     // Node namespace.
-    label = 'namespace';
+    label = this.i18n.translate('namespace');
     nodeSection.items.push({
       section: nodeSection,
       label,
@@ -1206,14 +1211,14 @@ export class InfoPanel {
     this.sections.push(nodeSection);
 
     // Label.
-    let label = 'name';
+    let label = this.i18n.translate('name');
     nodeSection.items.push({
       section: nodeSection,
-      label: 'name',
+      label: this.i18n.translate('name'),
       value: groupNode.label,
     });
     // Namespace.
-    label = 'namespace';
+    label = this.i18n.translate('namespace');
     nodeSection.items.push({
       section: nodeSection,
       label,
@@ -1222,7 +1227,7 @@ export class InfoPanel {
       showOnNode: this.curShowOnGroupNodeInfoIds.has(label),
     });
     // Number of direct child nodes.
-    label = '#children';
+    label = this.i18n.translate('#children');
     nodeSection.items.push({
       section: nodeSection,
       label,
@@ -1231,7 +1236,7 @@ export class InfoPanel {
       showOnNode: this.curShowOnGroupNodeInfoIds.has(label),
     });
     // Number of descendant op nodes.
-    label = '#descendants';
+    label = this.i18n.translate('#descendants');
     nodeSection.items.push({
       section: nodeSection,
       label,

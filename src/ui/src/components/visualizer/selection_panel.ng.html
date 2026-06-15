@@ -19,24 +19,24 @@ limitations under the License.
 @if (hasSelectedNodes()) {
   <div class="container">
     <div class="title">
-      Selection
+      {{'Selection' | i18n}}
     </div>
 
     <div class="content">
       {{selectedNodeCountLabel()}}
       <div class="link-clear" (click)="handleClickClear()">
-        Clear
+        {{'Clear' | i18n}}
       </div>
     </div>
 
     <div class="btns-container">
       <button mat-flat-button color="primary" (click)="handleClickDownloadSubgraph()">
-        Download subgraph
+        {{'Download subgraph' | i18n}}
       </button>
       @if (enableExportToResource) {
         <button mat-flat-button color="primary" (click)="handleClickExportToResource()">
           <mat-icon>drive_folder_upload</mat-icon>
-          Export to resource
+          {{'Export to resource' | i18n}}
         </button>
       }
       @if (enableExportSelectedNodes) {

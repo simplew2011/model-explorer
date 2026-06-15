@@ -29,6 +29,7 @@ import {
 import {MatIconModule} from '@angular/material/icon';
 import {MatMenuModule} from '@angular/material/menu';
 import {MatTooltipModule} from '@angular/material/tooltip';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 import {ModelNode} from './common/model_graph';
 import {
   NodeAttrValueRangeQuery,
@@ -56,7 +57,7 @@ interface SearchNodeTypeOption {
 @Component({
   standalone: true,
   selector: 'complex-queries',
-  imports: [CommonModule, MatIconModule, MatMenuModule, MatTooltipModule],
+  imports: [CommonModule, I18nPipe, MatIconModule, MatMenuModule, MatTooltipModule],
   templateUrl: './complex_queries.ng.html',
   styleUrls: ['./complex_queries.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -68,44 +69,53 @@ export class ComplexQueries implements OnInit {
 
   readonly NodeQueryType = NodeQueryType;
 
-  readonly allSearchMatchTypeOptions: SearchMatchTypeOption[] = [
-    {
-      type: SearchMatchType.NODE_LABEL,
-      tooltip: 'Match label',
-    },
-    {
-      type: SearchMatchType.ATTRIBUTE,
-      tooltip: 'Match attributes',
-    },
-    {
-      type: SearchMatchType.INPUT_METADATA,
-      tooltip: 'Match inputs (op node only)',
-    },
-    {
-      type: SearchMatchType.OUTPUT_METADATA,
-      tooltip: 'Match outputs (op node only)',
-    },
-  ];
-  readonly allSearchNodeTypes: SearchNodeTypeOption[] = [
-    {
-      type: SearchNodeType.OP_NODES,
-      label: 'Op nodes only',
-    },
-    {type: SearchNodeType.LAYER_NODES, label: 'Layer nodes only'},
-    {type: SearchNodeType.OP_AND_LAYER_NODES, label: 'Op and layer nodes'},
-  ];
-  readonly allQueryTypes = [
-    {type: NodeQueryType.REGEX, label: 'Regex'},
-    {
-      type: NodeQueryType.ATTR_VALUE_RANGE,
-      label: 'Attribute value range',
-    },
-  ];
+  get allSearchMatchTypeOptions(): SearchMatchTypeOption[] {
+    return [
+      {
+        type: SearchMatchType.NODE_LABEL,
+        tooltip: this.i18n.translate('Match label'),
+      },
+      {
+        type: SearchMatchType.ATTRIBUTE,
+        tooltip: this.i18n.translate('Match attributes'),
+      },
+      {
+        type: SearchMatchType.INPUT_METADATA,
+        tooltip: this.i18n.translate('Match inputs (op node only)'),
+      },
+      {
+        type: SearchMatchType.OUTPUT_METADATA,
+        tooltip: this.i18n.translate('Match outputs (op node only)'),
+      },
+    ];
+  }
+  get allSearchNodeTypes(): SearchNodeTypeOption[] {
+    return [
+      {
+        type: SearchNodeType.OP_NODES,
+        label: this.i18n.translate('Op nodes only'),
+      },
+      {type: SearchNodeType.LAYER_NODES, label: this.i18n.translate('Layer nodes only')},
+      {type: SearchNodeType.OP_AND_LAYER_NODES, label: this.i18n.translate('Op and layer nodes')},
+    ];
+  }
+  get allQueryTypes() {
+    return [
+      {type: NodeQueryType.REGEX, label: this.i18n.translate('Regex')},
+      {
+        type: NodeQueryType.ATTR_VALUE_RANGE,
+        label: this.i18n.translate('Attribute value range'),
+      },
+    ];
+  }
 
   curQueries: NodeQuery[] = [];
   curMatchedNodes: Record<number, ModelNode[]> = {};
 
-  constructor(private readonly changeDetectorRef: ChangeDetectorRef) {}
+  constructor(
+    private readonly changeDetectorRef: ChangeDetectorRef,
+    private readonly i18n: I18nService,
+  ) {}
 
   ngOnInit() {
     this.curQueries = JSON.parse(JSON.stringify(this.queries)) as NodeQuery[];

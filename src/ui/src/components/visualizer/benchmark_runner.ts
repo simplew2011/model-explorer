@@ -27,6 +27,7 @@ import {MatButtonModule} from '@angular/material/button';
 import * as d3 from 'd3';
 import * as three from 'three';
 
+import {I18nPipe} from '../../services/i18n_service';
 import {ModelEdge, ModelGraph, NodeType, OpNode} from './common/model_graph';
 import {Point} from './common/types';
 import {generateCurvePoints} from './common/utils';
@@ -46,6 +47,7 @@ const THREE = three;
   selector: 'benchmark-runner',
   imports: [
     CommonModule,
+    I18nPipe,
     Logo,
     MatButtonModule,
     ReactiveFormsModule,

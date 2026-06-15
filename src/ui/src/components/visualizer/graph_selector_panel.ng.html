@@ -17,7 +17,7 @@ limitations under the License.
 -->
 
 <div class="container" [@transformPanel]="'showing'">
-  <input placeholder="Filter graphs" #input
+  <input [placeholder]="'Filter graphs' | i18n" #input
       (input)="handleFilterTextChanged(input.value)">
   <div *ngFor="let collection of curGraphCollectionItems; trackBy: trackByCollection"
       class="collection-container">
@@ -45,7 +45,7 @@ limitations under the License.
         <!-- Button for opening this graph in a split pane. -->
         <div class="action-button"
             *ngIf="showOpenInSplitPane"
-            matTooltip="Open in split pane"
+            [matTooltip]="'Open in split pane' | i18n"
             matTooltipPosition="right"
             (click)="handleClickOpenInSplitPane($event, graph)">
           <div class="block-container">

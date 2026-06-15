@@ -35,6 +35,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatMenuModule} from '@angular/material/menu';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {Bubble} from '../bubble/bubble';
+import {I18nPipe} from '../../services/i18n_service';
 import {AppService} from './app_service';
 import {type ModelGraph} from './common/model_graph';
 import {
@@ -58,6 +59,7 @@ import {WebglRenderer} from './webgl_renderer';
     Bubble,
     CommonModule,
     EdgeOverlaysDropdown,
+    I18nPipe,
     MatButtonModule,
     MatIconModule,
     MatMenuModule,

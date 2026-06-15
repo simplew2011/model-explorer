@@ -46,6 +46,7 @@ export enum SettingKey {
   HIDE_EMPTY_NODE_DATA_ENTRIES = 'hide_empty_node_data_entries',
   SHOW_SIDE_PANEL_ON_NODE_SELECTION = 'show_side_panel_on_node_selection',
   USE_SVG_TEXT_RENDERER = 'use_svg_text_renderer',
+  LANGUAGE = 'language',
 }
 
 /** Setting types. */
@@ -278,6 +279,15 @@ export const SETTING_USE_SVG_TEXT_RENDERER: Setting = {
     '⚠️ Note: This may impact performance when rendering large models.',
 };
 
+/** Setting for display language. */
+export const SETTING_LANGUAGE: Setting = {
+  label: 'Switch language',
+  key: SettingKey.LANGUAGE,
+  type: SettingType.BOOLEAN,
+  defaultValue: false,
+  help: 'Switch the interface display language between English and Chinese.',
+};
+
 const SETTINGS_LOCAL_STORAGE_KEY = 'model_explorer_settings';
 
 /**
@@ -287,6 +297,7 @@ const SETTINGS_LOCAL_STORAGE_KEY = 'model_explorer_settings';
  * in the dialog.
  */
 export const ALL_SETTINGS: Array<Setting[]> = [
+  [SETTING_LANGUAGE],
   [SETTING_MAX_CONST_ELEMENT_COUNT_LIMIT],
   [SETTING_HIDE_OP_NODES_WITH_LABELS],
   [SETTING_ARTIFACIAL_LAYER_NODE_COUNT_THRESHOLD],

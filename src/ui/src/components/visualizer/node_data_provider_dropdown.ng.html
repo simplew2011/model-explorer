@@ -27,25 +27,25 @@ limitations under the License.
     } @else {
       <mat-icon>add_circle_outline</mat-icon>
     }
-    <span class="label">Add per-node data</span>
+    <span class="label">{{'Add per-node data' | i18n}}</span>
   </div>
 </div>
 
 <ng-template #dropdown>
   <div class="model-explorer-node-data-provider-dropdown">
     <div class="section-label upload">
-      <div>Load json data file</div>
+      <div>{{'Load json data file' | i18n}}</div>
       <a href="https://github.com/google-ai-edge/model-explorer/wiki/2.-User-Guide#custom-node-data"
          target="_blank">
-         Guide
+         {{'Guide' | i18n}}
       </a>
     </div>
     <div class="upload-container">
-      <div class="description">From computer</div>
+      <div class="description">{{'From computer' | i18n}}</div>
       <button class="upload-json-file-button upload"
           mat-flat-button color="primary"
           (click)="input.click()">
-        Upload
+        {{'Upload' | i18n}}
       </button>
     </div>
     <input class="upload-per-node-data-input"
@@ -55,10 +55,10 @@ limitations under the License.
         (change)="handleClickUpload(input)">
 
     <div class="section-label extensions">
-      <div>Extensions</div>
+      <div>{{'Extensions' | i18n}}</div>
       <a href="https://github.com/google-ai-edge/model-explorer/wiki/"
         target="_blank">
-        Guide
+        {{'Guide' | i18n}}
       </a>
     </div>
     <ndp-extensions-panel (onOpenNdpExtensionDialogClicked)="handleOpenNdpExtensionDialogClicked($event)">

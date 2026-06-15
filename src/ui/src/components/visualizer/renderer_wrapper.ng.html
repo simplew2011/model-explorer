@@ -58,10 +58,10 @@ limitations under the License.
       <div class="vertical-divider"></div>
       <ng-template #helpZoomToFit>
         <div class="model-explorer-help-popup">
-          Zoom to fit
+          {{'Zoom to fit' | i18n}}
           <div class="shortcut">
             <mat-icon>keyboard</mat-icon>
-            Shortcut: SPACE
+            {{'Shortcut: SPACE' | i18n}}
           </div>
         </div>
       </ng-template>
@@ -78,7 +78,7 @@ limitations under the License.
         </div>
         <ng-template #helpExpandAll>
           <div class="model-explorer-help-popup">
-            Expand all layers in the graph
+            {{'Expand all layers in the graph' | i18n}}
           </div>
         </ng-template>
         <div class="mat-icon-container collapse-all"
@@ -91,7 +91,7 @@ limitations under the License.
         </div>
         <ng-template #helpCollapseAll>
           <div class="model-explorer-help-popup">
-            Collapse all layers in the graph
+            {{'Collapse all layers in the graph' | i18n}}
           </div>
         </ng-template>
         <div class="vertical-divider"></div>
@@ -110,9 +110,9 @@ limitations under the License.
         <div class="vertical-divider"></div>
         <ng-template #helpFlattenLayers>
           <div class="model-explorer-help-popup">
-            Flatten all layers in the graph
+            {{'Flatten all layers in the graph' | i18n}}
             <div class="description">
-              Nodes will be laid out without any layers data 
+              {{'Nodes will be laid out without any layers data' | i18n}}
             </div>
           </div>
         </ng-template>
@@ -132,12 +132,12 @@ limitations under the License.
       <ng-template #helpTraceIO>
         <div class="model-explorer-help-popup">
           @if (tracing) {
-            <span>Disable inputs/outputs tracing</span>
+            <span>{{'Disable inputs/outputs tracing' | i18n}}</span>
           } @else {
-            <span>Enable inputs/outputs tracing</span>
+            <span>{{'Enable inputs/outputs tracing' | i18n}}</span>
           }
           <div class="description">
-            Highlight selected node's ancestors and descendants and dim the rest
+            {{'Highlight selected node\'s ancestors and descendants and dim the rest' | i18n}}
           </div>
         </div>
       </ng-template>
@@ -167,25 +167,25 @@ limitations under the License.
         </div>
         <ng-template #helpDownloadPng>
           <div class="model-explorer-help-popup">
-            Download graph as PNG
+            {{'Download graph as PNG' | i18n}}
             <div class="description">
-              The maximum PNG size is limited to 5000 x 5000
+              {{'The maximum PNG size is limited to 5000 x 5000' | i18n}}
             </div>
           </div>
         </ng-template>
         <mat-menu #menu="matMenu" class="model-explorer-download-png-menu">
           <div class="menu-item"
               (click)="handleClickDownloadAsPng(false)">
-            Graph in current viewport
+            {{'Graph in current viewport' | i18n}}
           </div>
           <div class="menu-item"
               (click)="handleClickDownloadAsPng(true)">
-            Full graph
+            {{'Full graph' | i18n}}
           </div>
           <div class="transparent-background-toggle"
               (click)="handleClickToggleTransparentPngBackground($event)">
             <input type="checkbox" [formControl]="transparentPngBackground">
-            Transparent background
+            {{'Transparent background' | i18n}}
           </div>
         </mat-menu>
       }

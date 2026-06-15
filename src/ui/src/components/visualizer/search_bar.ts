@@ -34,6 +34,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatSelectModule} from '@angular/material/select';
 import {debounceTime, tap} from 'rxjs/operators';
 
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 import {Bubble} from '../bubble/bubble';
 
 import {AppService} from './app_service';
@@ -66,6 +67,7 @@ const TEMP_ESCAPED_SPACE = '___ESCAPED_SPACE___';
   imports: [
     Bubble,
     CommonModule,
+    I18nPipe,
     IoTree,
     MatCheckboxModule,
     MatIconModule,
@@ -84,28 +86,31 @@ export class SearchBar {
   @ViewChild('content') content!: ElementRef<HTMLElement>;
 
   readonly curSearchText = new FormControl<string>('');
-  readonly searchResultTypes: SearchResultTypeOption[] = [
-    {
-      matchType: SearchMatchType.NODE_LABEL,
-      label: 'Label',
-      selected: true,
-    },
-    {
-      matchType: SearchMatchType.ATTRIBUTE,
-      label: 'Attrs',
-      selected: true,
-    },
-    {
-      matchType: SearchMatchType.INPUT_METADATA,
-      label: 'Inputs',
-      selected: true,
-    },
-    {
-      matchType: SearchMatchType.OUTPUT_METADATA,
-      label: 'Outputs',
-      selected: true,
-    },
-  ];
+  get searchResultTypes(): SearchResultTypeOption[] {
+    return [
+      {
+        matchType: SearchMatchType.NODE_LABEL,
+        label: this.i18n.translate('Label'),
+        selected: this.searchResultTypesSelections.get(SearchMatchType.NODE_LABEL) ?? true,
+      },
+      {
+        matchType: SearchMatchType.ATTRIBUTE,
+        label: this.i18n.translate('Attrs'),
+        selected: this.searchResultTypesSelections.get(SearchMatchType.ATTRIBUTE) ?? true,
+      },
+      {
+        matchType: SearchMatchType.INPUT_METADATA,
+        label: this.i18n.translate('Inputs'),
+        selected: this.searchResultTypesSelections.get(SearchMatchType.INPUT_METADATA) ?? true,
+      },
+      {
+        matchType: SearchMatchType.OUTPUT_METADATA,
+        label: this.i18n.translate('Outputs'),
+        selected: this.searchResultTypesSelections.get(SearchMatchType.OUTPUT_METADATA) ?? true,
+      },
+    ];
+  }
+  private readonly searchResultTypesSelections = new Map<SearchMatchType, boolean>();
   readonly searchResultTypeSelectorOverlaySize: OverlaySizeConfig = {
     minWidth: 0,
     minHeight: 0,
@@ -131,6 +136,7 @@ export class SearchBar {
     private readonly appService: AppService,
     private readonly changeDetectorRef: ChangeDetectorRef,
     private readonly destroyRef: DestroyRef,
+    readonly i18n: I18nService,
   ) {
     this.pageSize = this.appService.testMode ? 12 : 50;
 
@@ -164,7 +170,8 @@ export class SearchBar {
   }
 
   updateSelectedResultTypes(option: SearchResultTypeOption) {
-    option.selected = !option.selected;
+    const newSelected = !option.selected;
+    this.searchResultTypesSelections.set(option.matchType, newSelected);
     this.changeDetectorRef.markForCheck();
     this.handleSearch(this.curSearchText.value || '');
     setTimeout(() => {
@@ -186,7 +193,8 @@ export class SearchBar {
 
   get searchResultsTitle(): string {
     const resultCount = this.curSearchMatchedNodes?.length || 0;
-    return `${resultCount} result${resultCount === 1 ? '' : 's'}`;
+    const suffix = resultCount === 1 ? this.i18n.translate('result') : this.i18n.translate('results');
+    return `${resultCount} ${suffix}`;
   }
 
   get showClearButton(): boolean {

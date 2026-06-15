@@ -54,6 +54,7 @@ import {
   Style,
   StyleType,
 } from './node_styler_service';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 
 interface SearchMatchTypeOption {
   type: SearchMatchType;
@@ -76,6 +77,7 @@ interface SearchNodeTypeOption {
     CommonModule,
     ComplexQueries,
     DragDropModule,
+    I18nPipe,
     MatButtonModule,
     MatDialogModule,
     MatIconModule,
@@ -140,6 +142,7 @@ export class NodeStylerDialog {
     private readonly appService: AppService,
     private readonly changeDetectorRef: ChangeDetectorRef,
     private readonly nodeStylerService: NodeStylerService,
+    readonly i18n: I18nService,
   ) {
     this.rules = this.nodeStylerService.rules;
     this.hasNonEmptyNodeStylerRules =

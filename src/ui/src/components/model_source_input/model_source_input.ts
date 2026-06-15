@@ -77,6 +77,7 @@ import {
 } from '../../common/utils';
 import {AdapterExtensionService} from '../../services/adapter_extension_service';
 import {ExtensionService} from '../../services/extension_service';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 import {ModelSource, UrlService} from '../../services/url_service';
 import {Bubble} from '../bubble/bubble';
 
@@ -101,6 +102,7 @@ const MAX_SAVED_MODEL_PATHS_COUNT = 50;
   imports: [
     Bubble,
     CommonModule,
+    I18nPipe,
     MatAutocompleteModule,
     MatButtonModule,
     MatCheckboxModule,
@@ -195,6 +197,7 @@ export class ModelSourceInput {
     private readonly overlay: Overlay,
     private readonly urlService: UrlService,
     private readonly viewContainerRef: ViewContainerRef,
+    readonly i18n: I18nService,
   ) {
     // Filter autocomplete options based on user's input.
     this.curFilePath.valueChanges
@@ -556,7 +559,7 @@ export class ModelSourceInput {
     const isDefault =
       (modelItem.adapterCandidates || []).indexOf(modelItem.selectedAdapter) ===
       0;
-    return isDefault ? 'Default' : modelItem.selectedAdapter?.name || '?';
+    return isDefault ? this.i18n.translate('Default') : modelItem.selectedAdapter?.name || '?';
   }
 
   hasSupportedAdapter(modelItem: ModelItem): boolean {
@@ -581,7 +584,7 @@ export class ModelSourceInput {
   getModelItemStatusString(modelItem: ModelItem): string {
     const status = modelItem.status();
     if (IS_EXTERNAL && status === ModelItemStatus.UPLOADING) {
-      return 'Processing';
+      return this.i18n.translate('Processing');
     }
     return status;
   }

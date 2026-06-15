@@ -32,6 +32,7 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {ExtensionType, NodeDataProviderExtension} from '../../common/types';
 import {ExtensionService} from '../../services/extension_service';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 import {AppService} from './app_service';
 import {NodeDataProviderExtensionService} from './node_data_provider_extension_service';
 
@@ -41,6 +42,7 @@ import {NodeDataProviderExtensionService} from './node_data_provider_extension_s
   selector: 'ndp-extensions-panel',
   imports: [
     CommonModule,
+    I18nPipe,
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
@@ -85,6 +87,7 @@ export class NodeDataProviderExtensionsPanel {
   private readonly nodeDataProviderExtensionService = inject(
     NodeDataProviderExtensionService,
   );
+  readonly i18n = inject(I18nService);
 
   handleClickExtension(extension: NodeDataProviderExtension) {
     this.onOpenNdpExtensionDialogClicked.emit(extension);

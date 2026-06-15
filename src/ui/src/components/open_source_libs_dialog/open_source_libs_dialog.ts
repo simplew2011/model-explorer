@@ -17,10 +17,12 @@
  */
 
 import {CommonModule} from '@angular/common';
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component, inject} from '@angular/core';
 import {MatButtonModule} from '@angular/material/button';
 import {MatDialogModule} from '@angular/material/dialog';
 import {MatIconModule} from '@angular/material/icon';
+
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 
 interface Lib {
   name: string;
@@ -35,11 +37,13 @@ interface Lib {
 @Component({
   selector: 'open-source-libs-dialog',
   standalone: true,
-  imports: [CommonModule, MatButtonModule, MatDialogModule, MatIconModule],
+  imports: [CommonModule, I18nPipe, MatButtonModule, MatDialogModule, MatIconModule],
   templateUrl: './open_source_libs_dialog.ng.html',
   styleUrls: ['./open_source_libs_dialog.scss'],
 })
 export class OpenSourceLibsDialog {
+  readonly i18n = inject(I18nService);
+
   libs: Lib[] = [
     {
       name: 'Angular',

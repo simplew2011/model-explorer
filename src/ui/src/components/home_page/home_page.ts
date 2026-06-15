@@ -66,6 +66,7 @@ import {
   SettingKey,
   SettingsService,
 } from '../../services/settings_service';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 import {ThemePreference, ThemeService} from '../../services/theme_service';
 import {UrlService} from '../../services/url_service';
 import {ModelSourceInput} from '../model_source_input/model_source_input';
@@ -102,6 +103,7 @@ import {WelcomeCard} from '../welcome_card/welcome_card';
   standalone: true,
   imports: [
     CommonModule,
+    I18nPipe,
     Logo,
     MatButtonModule,
     MatDialogModule,
@@ -178,6 +180,8 @@ export class HomePage implements AfterViewInit {
   shareButtonTooltip: Signal<string> = signal<string>('');
 
   private readonly remoteProcessedNodeDataTargetModels = new Set<string>();
+
+  readonly i18n = inject(I18nService);
 
   constructor(
     private readonly dialog: MatDialog,

@@ -30,6 +30,7 @@ import {MatIconModule} from '@angular/material/icon';
 
 import {AppService} from './app_service';
 import {CustomLegendItem} from './common/types';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 
 /**
  * The panel that shows the lengends.
@@ -37,7 +38,7 @@ import {CustomLegendItem} from './common/types';
 @Component({
   standalone: true,
   selector: 'legends-panel',
-  imports: [CommonModule, MatIconModule],
+  imports: [CommonModule, I18nPipe, MatIconModule],
   templateUrl: './legends_panel.ng.html',
   styleUrls: ['./legends_panel.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -56,6 +57,7 @@ export class LegendsPanel {
   constructor(
     private readonly appService: AppService,
     private readonly changeDetectorRef: ChangeDetectorRef,
+    readonly i18n: I18nService,
   ) {
     effect(() => {
       const pane = this.appService.getPaneById(this.paneId);
@@ -84,32 +86,35 @@ export class LegendsPanel {
   }
 
   get opLabel(): string {
-    return this.appService.config()?.legendConfig?.renameOpTo ?? 'Op';
+    return this.appService.config()?.legendConfig?.renameOpTo ?? this.i18n.translate('Op');
   }
 
   get layerLabel(): string {
-    return this.appService.config()?.legendConfig?.renameLayerTo ?? 'Layer';
+    return this.appService.config()?.legendConfig?.renameLayerTo ?? this.i18n.translate('Layer');
   }
 
   get inputsLabel(): string {
-    return this.appService.config()?.legendConfig?.renameInputsTo ?? 'Inputs';
+    return this.appService.config()?.legendConfig?.renameInputsTo ?? this.i18n.translate('Inputs');
   }
 
   get outputsLabel(): string {
-    return this.appService.config()?.legendConfig?.renameOutputsTo ?? 'Outputs';
+    return this.appService.config()?.legendConfig?.renameOutputsTo ?? this.i18n.translate('Outputs');
   }
 
   get selectedItemLabel(): string {
     const config = this.appService.config();
     if (this.isSelectedNodeGroup) {
-      return `Selected ${config?.legendConfig?.renameLayerTo ?? 'layer'}`;
+      const layerName = config?.legendConfig?.renameLayerTo ?? this.i18n.translate('Layer');
+      return `${this.i18n.translate('Selected')} ${layerName.toLowerCase()}`;
     } else {
-      return `Selected ${config?.legendConfig?.renameOpTo ?? 'op'}`;
+      const opName = config?.legendConfig?.renameOpTo ?? this.i18n.translate('Op');
+      return `${this.i18n.translate('Selected')} ${opName.toLowerCase()}`;
     }
   }
 
   get identicalLayerLabel(): string {
-    return `Identical ${this.appService.config()?.legendConfig?.renameLayerTo ?? 'layer'} (if any)`;
+    const layerName = this.appService.config()?.legendConfig?.renameLayerTo ?? this.i18n.translate('Layer');
+    return `${this.i18n.translate('Identical')} ${layerName.toLowerCase()} ${this.i18n.translate('(if any)')}`;
   }
 
   get hideOp(): boolean {

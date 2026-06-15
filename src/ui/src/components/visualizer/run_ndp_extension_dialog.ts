@@ -52,6 +52,7 @@ import {
 } from '../../common/types';
 import {isConfigEditorGroup} from '../../common/utils';
 import {ExtensionService} from '../../services/extension_service';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 import {Bubble} from '../bubble/bubble';
 
 const UPLOAD_API_PATH = '/apipost/v1/upload';
@@ -93,6 +94,7 @@ enum FileUploadStatusType {
   imports: [
     Bubble,
     CommonModule,
+    I18nPipe,
     MatDialogModule,
     MatButtonModule,
     MatIconModule,
@@ -129,6 +131,7 @@ export class RunNdpExtensionDialog {
 
   private readonly changeDetectorRef = inject(ChangeDetectorRef);
   private readonly snackBar = inject(MatSnackBar);
+  readonly i18n = inject(I18nService);
 
   constructor(
     public dialogRef: MatDialogRef<RunNdpExtensionDialog>,

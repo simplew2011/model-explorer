@@ -32,14 +32,14 @@ limitations under the License.
 
 <ng-template #help>
   <div class="model-explorer-help-popup">
-    Select data to view on nodes / edges
+    {{'Select data to view on nodes / edges' | i18n}}
   </div>
 </ng-template>
 
 <ng-template #viewPopup>
   <div class="model-explorer-view-popup">
     <div class="label">
-      <div>View on nodes</div>
+      <div>{{'View on nodes' | i18n}}</div>
       <div class="icon-container close" bubbleClose>
         <mat-icon>close</mat-icon>
       </div>
@@ -52,7 +52,7 @@ limitations under the License.
       @if (getIsAttrs(item)) {
         <div class="show-on-node-filter">
           <input class="input-attrs-filter"
-            placeholder="Filter by regex" [disabled]="!item.selected"
+            [placeholder]="'Filter by regex' | i18n" [disabled]="!item.selected"
             [value]="getAttrsFilterText(item)"
             (keydown.enter)="input.blur()"
             (input)="setAttrsFilterText(item, input.value)"
@@ -72,14 +72,14 @@ limitations under the License.
 
     @if (showOnEdgeItems.length > 0) {
       <div class="label">
-        <div>View on edges</div>
+        <div>{{'View on edges' | i18n}}</div>
       </div>
       @for (item of showOnEdgeItems; track item.type) {
         <label class="show-on-node-item">
           <input type="radio" name="show-on-edge" [checked]="item.selected"
               #input
               (change)="handleSetShowOnEdge(input.checked, item)"/>
-          {{item.type}}
+          {{getShowOnEdgeItemLabel(item)}}
         </label>
         @if (getEdgeItemHaveFilter(item)) {
           <div class="show-on-node-filter on-edge">
@@ -103,7 +103,7 @@ limitations under the License.
 
 <ng-template #helpPopup>
   <div class="model-explorer-view-on-node-help-popup">
-    Use regex to match
+    {{'Use regex to match' | i18n}}
     <span class="code">{{'{'}}key{{'}'}}:{{'{'}}value{{'}'}}</span> or
     <span class="code">{{'{'}}key{{'}'}}={{'{'}}value{{'}'}}</span>.
     <br>

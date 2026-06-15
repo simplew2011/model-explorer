@@ -33,6 +33,7 @@ import {MatIconModule} from '@angular/material/icon';
 import {MatTooltipModule} from '@angular/material/tooltip';
 
 import {Bubble} from '../bubble/bubble';
+import {I18nPipe} from '../../services/i18n_service';
 
 import {AppService} from './app_service';
 import {ModelGraph} from './common/model_graph';
@@ -48,7 +49,7 @@ const NUMBERS = new Set<string>(['1', '2', '3', '4', '5', '6', '7', '8', '9']);
 @Component({
   standalone: true,
   selector: 'snapshot-manager',
-  imports: [Bubble, CommonModule, MatIconModule, MatTooltipModule],
+  imports: [Bubble, CommonModule, I18nPipe, MatIconModule, MatTooltipModule],
   templateUrl: './snapshot_manager.ng.html',
   styleUrls: ['./snapshot_manager.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -17,7 +17,7 @@ limitations under the License.
 -->
 
 <div mat-dialog-title>
-  <div class="title">Open source libraries</div>
+  <div class="title">{{'Open source libraries' | i18n}}</div>
 </div>
 <div mat-dialog-content class="dialog-content">
     @for (lib of libs; track lib.name) {
@@ -36,5 +36,5 @@ limitations under the License.
     }
 </div>
 <div mat-dialog-actions align="end">
-  <button mat-button mat-dialog-close>Close</button>
+  <button mat-button mat-dialog-close>{{'Close' | i18n}}</button>
 </div>

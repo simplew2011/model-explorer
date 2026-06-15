@@ -37,6 +37,7 @@ import {MatTooltipModule} from '@angular/material/tooltip';
 import {LOCAL_STORAGE_SERVICE_INJECTION_TOKEN} from '../../common/local_storage_service_interface';
 import {Bubble} from '../bubble/bubble';
 import {BubbleClick} from '../bubble/bubble_click';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 import {AppService} from './app_service';
 import {
   LOCAL_STORAGE_KEY_SHOW_ON_EDGE_ITEM,
@@ -89,7 +90,7 @@ const ALL_SHOW_ON_EDGE_ITEM_TYPES: ShowOnEdgeItemType[] = [
 @Component({
   standalone: true,
   selector: 'view-on-node',
-  imports: [Bubble, BubbleClick, CommonModule, MatIconModule, MatTooltipModule],
+  imports: [Bubble, BubbleClick, CommonModule, I18nPipe, MatIconModule, MatTooltipModule],
   templateUrl: './view_on_node.ng.html',
   styleUrls: ['./view_on_node.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -149,6 +150,7 @@ export class ViewOnNode {
     private readonly changeDetectorRef: ChangeDetectorRef,
     private readonly destroyRef: DestroyRef,
     private readonly nodeDataProviderExtensionService: NodeDataProviderExtensionService,
+    private readonly i18n: I18nService,
   ) {
     // Handle changes on show on node items.
     effect(() => {
@@ -346,25 +348,25 @@ export class ViewOnNode {
       case ShowOnNodeItemType.OP_NODE_ID:
         return (
           this.appService.config()?.viewOnNodeConfig?.renameOpNodeIdTo ??
-          item.type
+          this.i18n.translate(item.type)
         );
       case ShowOnNodeItemType.OP_ATTRS:
         return (
           this.appService.config()?.viewOnNodeConfig
-            ?.renameOpNodeAttributesTo ?? item.type
+            ?.renameOpNodeAttributesTo ?? this.i18n.translate(item.type)
         );
       case ShowOnNodeItemType.OP_INPUTS:
         return (
           this.appService.config()?.viewOnNodeConfig?.renameOpNodeInputsTo ??
-          item.type
+          this.i18n.translate(item.type)
         );
       case ShowOnNodeItemType.OP_OUTPUTS:
         return (
           this.appService.config()?.viewOnNodeConfig?.renameOpNodeOutputsTo ??
-          item.type
+          this.i18n.translate(item.type)
         );
       default:
-        return item.type;
+        return this.i18n.translate(item.type);
     }
   }
 
@@ -442,14 +444,18 @@ export class ViewOnNode {
     );
   }
 
+  getShowOnEdgeItemLabel(item: ShowOnEdgeItem): string {
+    return this.i18n.translate(item.type);
+  }
+
   getEdgeItemPlaceholder(item: ShowOnEdgeItem): string {
     switch (item.type) {
       case ShowOnEdgeItemType.OUTPUT_METADATA:
       case ShowOnEdgeItemType.INPUT_METADATA:
-        return 'Metadata key';
+        return this.i18n.translate('Metadata key');
       case ShowOnEdgeItemType.SOURCE_NODE_ATTR:
       case ShowOnEdgeItemType.TARGET_NODE_ATTR:
-        return 'Attribute key';
+        return this.i18n.translate('Attribute key');
       default:
         return '';
     }

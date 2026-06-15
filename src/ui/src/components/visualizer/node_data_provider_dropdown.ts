@@ -39,6 +39,7 @@ import {NodeDataProviderData} from './common/types';
 import {genUid} from './common/utils';
 import {NodeDataProviderExtensionsPanel} from './ndp_extensions_panel';
 import {NodeDataProviderExtensionService} from './node_data_provider_extension_service';
+import {I18nPipe, I18nService} from '../../services/i18n_service';
 
 /** The drop down menu for add per-node data. */
 @Component({
@@ -47,6 +48,7 @@ import {NodeDataProviderExtensionService} from './node_data_provider_extension_s
   imports: [
     BubbleClick,
     CommonModule,
+    I18nPipe,
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
@@ -87,6 +89,7 @@ export class NodeDataProviderDropdown {
     private readonly appService: AppService,
     private readonly changeDetectorRef: ChangeDetectorRef,
     private readonly nodeDataProviderExtensionService: NodeDataProviderExtensionService,
+    readonly i18n: I18nService,
   ) {
     this.remoteSourceLoading =
       this.nodeDataProviderExtensionService.remoteSourceLoading;

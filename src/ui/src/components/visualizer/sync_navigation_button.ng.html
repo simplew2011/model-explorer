@@ -27,24 +27,24 @@ limitations under the License.
     <mat-icon [class.loading]="loadingFromCns()">
       {{syncIcon()}}
     </mat-icon>
-    <div>Sync</div>
+    <div>{{'Sync' | i18n}}</div>
   </div>
 </div>
 
 <ng-template #help>
   <div class="model-explorer-help-popup">
-    Synchronize the node selection across two panes by the given node id mapping.
+    {{'Synchronize the node selection across two panes by the given node id mapping.' | i18n}}
   </div>
 </ng-template>
 
 <ng-template #dropdown>
   <div class="model-explorer-sync-navigation-dropdown">
     <div class="section-label">
-      <div>Select a sync mode</div>
+      <div>{{'Select a sync mode' | i18n}}</div>
       <div class="right">
         <a href="https://github.com/google-ai-edge/model-explorer/wiki/2.-User-Guide#synchronize-navigation"
           target="_blank">
-          Guide
+          {{'Guide' | i18n}}
         </a>
         <div class="icon-container" bubbleClose>
           <mat-icon class="close">close</mat-icon>
@@ -70,14 +70,14 @@ limitations under the License.
                     [disabled]="syncMode() !== SyncNavigationMode.MATCH_NODE_ID"
                     #input
                     (change)="handleToggleMatchNodeIdHighlightDiffs(input.checked)"/>
-                Highlight deleted and new nodes
+                {{'Highlight deleted and new nodes' | i18n}}
               </label>
             }
             @case (SyncNavigationMode.UPLOAD_MAPPING_FROM_COMPUTER) {
               <button class="upload-mapping-button"
                   mat-flat-button color="primary"
                   (click)="handleClickUpload(input)">
-                Upload
+                {{'Upload' | i18n}}
               </button>
               <input class="upload-mapping-input"
                   type="file" #input

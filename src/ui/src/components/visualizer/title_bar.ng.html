@@ -17,10 +17,10 @@ limitations under the License.
 -->
 
 <div class="container">
-  <div class="title" (click)="titleClicked.emit()" matTooltip="Back home"
+  <div class="title" (click)="titleClicked.emit()" [matTooltip]="'Back home' | i18n"
       [matTooltipDisabled]="disableTitleTooltip">
     <me-logo></me-logo>
-    Model Explorer
+    {{'Model Explorer' | i18n}}
     <new-version-chip></new-version-chip>
     @if (processing()) {
       <div class="processing-container">
@@ -44,13 +44,13 @@ limitations under the License.
 
     <div class="icons-container">
       <a href="https://github.com/google-ai-edge/model-explorer" target="_blank">
-        <button mat-icon-button aria-label="doc" matTooltip="GitHub">
+        <button mat-icon-button aria-label="doc" [matTooltip]="'GitHub' | i18n">
           <mat-icon>article</mat-icon>
         </button>
       </a>
       <a href="https://github.com/google-ai-edge/model-explorer/issues" target="_blank">
         <button mat-icon-button aria-label="bug"
-            matTooltip="File issue or feature request">
+            [matTooltip]="'File issue or feature request' | i18n">
           <mat-icon>bug_report</mat-icon>
         </button>
       </a>
