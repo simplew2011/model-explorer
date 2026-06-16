@@ -40,6 +40,7 @@ const TRANSLATIONS: Record<Locale, Record<string, string>> = {
     'Dismiss': '关闭',
     'Switch theme': '切换主题',
     'Drop to add model files': '拖放以添加模型文件',
+    'Absolute file paths (recommended for large models)': '绝对文件路径（推荐用于大型模型）',
     'The Google Terms of Service apply to your use of this offering': '您的使用受 Google 服务条款约束',
     'Loading...': '加载中...',
 

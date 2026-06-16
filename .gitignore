@@ -170,3 +170,4 @@ MODULE.bazel.lock
 .codegraph
 .vscode
 logs
+src/server/package/src/model_explorer/web_app/*
