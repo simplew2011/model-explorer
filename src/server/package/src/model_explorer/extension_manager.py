@@ -37,6 +37,7 @@ class ExtensionManager(object, metaclass=Singleton):
       '.builtin_tf_direct_adapter',
       '.builtin_graphdef_adapter',
       '.builtin_pytorch_exportedprogram_adapter',
+      '.builtin_pytorch_enhance_adapter',
       '.builtin_mlir_adapter',
   ]
 
@@ -50,6 +51,7 @@ class ExtensionManager(object, metaclass=Singleton):
     except ImportError:
       ExtensionManager.BUILTIN_ADAPTER_MODULES = [
           '.builtin_pytorch_exportedprogram_adapter',
+          '.builtin_pytorch_enhance_adapter',
       ]
 
     # For custom extensions (i.e. non-built-in extensions), we load their "main"
