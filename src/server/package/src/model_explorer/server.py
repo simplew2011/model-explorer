@@ -403,19 +403,35 @@ def start(
 
   @app.route('/apipost/v1/update_config', methods=['POST'])
   def update_config():
+    nonlocal config
     config_data = request.json
-    if config and config_data:
+    if config is None:
+      config = ModelExplorerConfig()
+    if config_data:
       config.set_transferrable_data(config_data)
+
+      url = f'/?data={config.to_url_param_value()}'
 
       # Ask UI to refresh page with the new url.
       server_directive_dispatcher.broadcast(
           json.dumps({
               'name': 'refreshPage',
-              'url': f'/?data={config.to_url_param_value()}',
+              'url': url,
           })
       )
+      graphs = None
+      if len(config.graphs_list) > 0:
+        raw = config.get_model_explorer_graphs(0)
+        if isinstance(raw, str):
+          graphs = json.loads(raw)
+        else:
+          graphs = convert_adapter_response(raw)
+      return _make_json_response({
+          'url': url,
+          'graphs': graphs,
+      })
 
-    return ''
+    return _make_json_response({'error': 'no config data'})
 
   @app.route('/apipost/v1/refresh_page', methods=['POST'])
   def refresh_page():

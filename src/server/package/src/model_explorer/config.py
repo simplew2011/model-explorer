@@ -251,9 +251,12 @@ class ModelExplorerConfig:
 
   def set_transferrable_data(self, data: Dict):
     self.graphs_list = json.loads(data['graphs_list'])
-    self.model_sources = data['model_sources']
-    self.node_data_sources = data['node_data_sources']
-    self.node_data_target_models = data['node_data_target_models']
+    # self.model_sources = data['model_sources']
+    # self.node_data_sources = data['node_data_sources']
+    # self.node_data_target_models = data['node_data_target_models']
+    self.model_sources = data.get('model_sources', [])
+    self.node_data_sources = data.get('node_data_sources', [])
+    self.node_data_target_models = data.get('node_data_target_models', [])
 
   def _find_running_server_port(self, host: str = DEFAULT_HOST) -> int:
     for port in range(8080, 8100):
