@@ -283,6 +283,7 @@ class ApiTest:
       json_path = 'logs/output_src.json'
       json_path = 'logs/test_model.pt2.json'
       json_path = 'logs/test_model_18.pt2.json'
+      json_path = 'Qwen3-0.6B-model_explorer_new_seq128_bs1_layers1_float16.json'
 
       assert os.path.exists(json_path), f'JSON file not found: {json_path}'
 
@@ -407,11 +408,14 @@ class ApiTest:
       ep = torch.export.export(model, inputs)
 
       # Step 2: convert to graphs and save as JSON
-      settings = {'const_element_count_limit': 16}
-      adapter = PytorchEnhanceAdapterImpl(ep, settings)
+      # settings = {'const_element_count_limit': 16}
+      # adapter = PytorchEnhanceAdapterImpl(ep, settings)
+      adapter = PytorchEnhanceAdapterImpl(ep)
+
       graphs = adapter.convert()
       graphs_data = {'graphs': [asdict(g) for g in graphs['graphs']]}
 
+      ########################################################################
       ## json save and load case
       # tmp_dir = tempfile.mkdtemp()
       # json_path = os.path.join(tmp_dir, 'resnet18.json')
@@ -422,7 +426,8 @@ class ApiTest:
       # # Step 3: load JSON from file
       # with open(json_path, 'r') as f:
       #   graphs_data = json.load(f)
-
+      ########################################################################
+      
       # Step 4: store via update_config
       graph_url = 'graphs://resnet18/0'
       config = {
@@ -460,6 +465,55 @@ class ApiTest:
           f'URL missing graphs:// protocol in: {full_url}'
 
     self._test('Model → convert/json → update_config → URL', check)
+
+  def test_from_model_reuse_and_get_url(self):
+    """Test: model → visualize_pytorch(reuse_server=True) → URL."""
+    def check():
+      import torch
+      import torchvision
+      import model_explorer
+
+      # Step 1: create and export model
+      model = torchvision.models.resnet18().eval()
+      inputs = (torch.rand([1, 3, 224, 224]),)
+      ep = torch.export.export(model, inputs)
+
+      # Step 2: use visualize_pytorch with reuse_server
+      host, port = self.base_url.replace('http://', '').split(':')
+      model_explorer.visualize_pytorch(
+          name='resnet18_reuse',
+          exported_program=ep,
+          reuse_server=True,
+          reuse_server_host=host,
+          reuse_server_port=int(port),
+      )
+
+      # Step 3: verify data is loaded on server
+      resp = requests.get(
+          self._url('/api/v1/load_graphs_json'),
+          params={'graph_index': 0},
+          timeout=10,
+      )
+      assert resp.status_code == 200, \
+          f'load_graphs_json failed: {resp.status_code}'
+      loaded = resp.json()
+      assert 'graphs' in loaded or 'label' in loaded, \
+          f'Invalid loaded data: {list(loaded.keys())}'
+
+      # Build the expected URL
+      from urllib.parse import quote
+      url_data = json.dumps({'models': [{'url': 'graphs://resnet18_reuse/0'}]})
+      full_url = f'{self.base_url}/?data={quote(url_data)}'
+
+      print(f'\n    Model:       torchvision resnet18')
+      print(f'    Graph URL:   graphs://resnet18_reuse/0')
+      print(f'    Full URL:    {full_url}')
+      print(f'    Loaded OK:   True')
+
+      assert full_url.startswith('http://'), \
+          f'Invalid URL format: {full_url}'
+
+    self._test('Model → visualize_pytorch(reuse) → URL', check)
 
   def run_all(self):
     """Run all tests."""
@@ -504,6 +558,9 @@ class ApiTest:
 
     print('\nFrom Model Convert JSON URL:')
     self.test_from_model_convert_and_get_url()
+
+    print('\nFrom Model Reuse URL:')
+    self.test_from_model_reuse_and_get_url()
 
     # Summary
     total = self.passed + self.failed

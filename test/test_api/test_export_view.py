@@ -25,7 +25,7 @@ def export_graphs_json(
     output_path: str,
     adapter_id: str = 'builtin_pytorch_enhance',
     const_element_count_limit: int = 16,
-    hide_non_user_inputs: bool = False,
+    hide_non_user_inputs: bool = True,
 ) -> str:
   """Export a .pt2 model to graphs JSON.
 
@@ -128,14 +128,15 @@ def main():
   )
   parser.add_argument(
       '--mode',
-      default='export',
+      default='view',
       choices=['export', 'view'],
       help='Mode: export model to JSON, or view JSON in browser',
   )
   parser.add_argument(
       '--path',
-      default='./logs/test_model.pt2',
+      # default='./logs/test_model.pt2',
       # default='logs/output.json',
+      default='vama_model_graph.json',
       help='Model path (.pt2) for export, or JSON path for view',
   )
   parser.add_argument(
