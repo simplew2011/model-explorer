@@ -116,6 +116,7 @@ def visualize(
 def visualize_pytorch(
     name: str,
     exported_program: 'torch.export.ExportedProgram',
+    default_adapter: bool = True,
     host=DEFAULT_HOST,
     port=DEFAULT_PORT,
     extensions: list[str] = [],
@@ -127,10 +128,10 @@ def visualize_pytorch(
     reuse_server_port: Union[int, None] = None,
 ) -> None:
   """Visualizes a pytorch model.
-
   Args:
     name: The name of the model for display purpose.
     exported_program: The ExportedProgram from torch.export.export.
+    default_adapter: if True, use the default 'builtin_pytorch_exportedprogram';
     host: The host of the server. Default to localhost.
     port: The port of the server. Default to 8080.
     extensions: List of extension names to be run with model explorer.
@@ -146,7 +147,9 @@ def visualize_pytorch(
   # Construct config.
   cur_config = config()
   cur_config.add_model_from_pytorch(
-      name, exported_program=exported_program, settings=settings
+      name,
+      exported_program=exported_program, default_adapter=default_adapter,
+      settings=settings
   )
 
   _add_node_data_to_config(node_data=node_data, config=cur_config)

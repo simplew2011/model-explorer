@@ -33,6 +33,7 @@ from .utils import convert_adapter_response
 
 if torch is not None:
   from .pytorch_exported_program_adater_impl import PytorchExportedProgramAdapterImpl
+  from .pytorch_enhance_adapter_impl import PytorchEnhanceAdapterImpl
 
 ModelSource = TypedDict(
     'ModelSource', {'url': str, 'adapterId': NotRequired[str]}
@@ -88,6 +89,7 @@ class ModelExplorerConfig:
       self,
       name: str,
       exported_program: 'torch.export.ExportedProgram',
+      default_adapter: bool = True,
       settings=DEFAULT_SETTINGS,
   ) -> 'ModelExplorerConfig':
     """Adds the given pytorch model.
@@ -95,6 +97,8 @@ class ModelExplorerConfig:
     Args:
       name: the name of the model for display purpose.
       exported_program: the ExportedProgram from torch.export.export.
+      default_adapter: if True, use the default 'builtin_pytorch_exportedprogram'; 
+      if False, use the 'builtin_pytorch_enhance'.
       settings: The settings that config the visualization.
     """
 
@@ -106,7 +110,11 @@ class ModelExplorerConfig:
 
     # Convert the given model to model explorer graphs.
     print('Converting pytorch model to model explorer graphs...')
-    adapter = PytorchExportedProgramAdapterImpl(exported_program, settings)
+    if default_adapter:
+      adapter = PytorchExportedProgramAdapterImpl(exported_program, settings)
+    else:
+      adapter = PytorchEnhanceAdapterImpl(exported_program, settings)
+
     graphs = adapter.convert()
     graphs_index = len(self.graphs_list)
     self.graphs_list.append(graphs)
