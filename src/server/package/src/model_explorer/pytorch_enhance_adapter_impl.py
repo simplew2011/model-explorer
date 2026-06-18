@@ -22,12 +22,19 @@ from .pytorch_exported_program_adater_impl import (
     PytorchExportedProgramAdapterImpl,
 )
 from .types import ModelExplorerGraphs
+from .consts import DEFAULT_SETTINGS
+
+# Ops to hide from the graph visualization.
+# OPS_TO_HIDE = [
+#     'aten._assert_tensor_metadata',
+# ]
+OPS_TO_HIDE = []
 
 
 class PytorchEnhanceAdapterImpl(PytorchExportedProgramAdapterImpl):
   """PyTorch adapter implementation with enhanced operator statistics."""
 
-  def __init__(self, ep, settings):
+  def __init__(self, ep, settings=DEFAULT_SETTINGS):
     super().__init__(ep, settings)
     self.user_input_names = self._get_user_input_names()
 
@@ -76,14 +83,16 @@ class PytorchEnhanceAdapterImpl(PytorchExportedProgramAdapterImpl):
   def create_graph(self):
     graph = super().create_graph()
 
+    # Hide ops that are not useful for visualization.
+    hidden_labels = list(OPS_TO_HIDE)
+
     # hide_non_user_inputs
     # like weight/bias in conv op or mean/var in norm op
-    if self.settings.get('hide_non_user_inputs', False):
-      hidden_labels = []
+    if self.settings.get('hide_non_user_inputs', True):
       for node in self.gm.graph.nodes:
         if node.op == 'placeholder' and node.name not in self.user_input_names:
           hidden_labels.append(str(node.target))
-      if hidden_labels:
+    if hidden_labels:
         graph.nodeLabelsToHide = hidden_labels
 
     model_totals = node_stats_utils.compute_model_totals(
