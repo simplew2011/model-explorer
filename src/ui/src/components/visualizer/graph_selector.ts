@@ -113,10 +113,10 @@ export class GraphSelector {
         if (filterText !== '' && !graph.id.toLowerCase().includes(filterText)) {
           continue;
         }
+        const graphLabels = graph.nodeLabelsToHide ?? [];
+        const configLabels = config.nodeLabelsToHide ?? [];
         const nodeLabelsToHide = new Set<string>(
-          (graph.nodeLabelsToHide ?? config.nodeLabelsToHide ?? []).map(
-            (label) => label.toLowerCase(),
-          ),
+          [...graphLabels, ...configLabels].map((label) => label.toLowerCase()),
         );
         const nonHiddenNodeCount = graph.nodes.filter(
           (node) => !nodeLabelsToHide.has(node.label.toLowerCase()),

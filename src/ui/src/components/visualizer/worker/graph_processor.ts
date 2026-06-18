@@ -76,10 +76,10 @@ export class GraphProcessor {
     private readonly flattenLayers = false,
     private readonly keepLayersWithASingleChild = false,
   ) {
+    const graphLabels = this.graph.nodeLabelsToHide ?? [];
+    const configLabels = this.config?.nodeLabelsToHide ?? [];
     this.nodeLabelsToHide = new Set<string>(
-      (this.graph.nodeLabelsToHide ?? this.config?.nodeLabelsToHide ?? []).map(
-        (label) => label.toLowerCase(),
-      ),
+      [...graphLabels, ...configLabels].map((label) => label.toLowerCase()),
     );
   }
 
