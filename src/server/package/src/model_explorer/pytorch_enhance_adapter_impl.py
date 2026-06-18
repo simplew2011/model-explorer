@@ -25,10 +25,9 @@ from .types import ModelExplorerGraphs
 from .consts import DEFAULT_SETTINGS
 
 # Ops to hide from the graph visualization.
-# OPS_TO_HIDE = [
-#     'aten._assert_tensor_metadata',
-# ]
-OPS_TO_HIDE = []
+OPS_TO_HIDE = [
+    'aten._assert_tensor_metadata',
+]
 
 
 class PytorchEnhanceAdapterImpl(PytorchExportedProgramAdapterImpl):
