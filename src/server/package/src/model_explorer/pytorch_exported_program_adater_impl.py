@@ -138,10 +138,16 @@ class PytorchExportedProgramAdapterImpl:
   def add_incoming_edges(self, fx_node: torch.fx.node.Node, node: GraphNode):
     for target_input_id, input_fx_node in enumerate(fx_node.all_input_nodes):
       source_node_output_id = '0'  # default to the first output
-      for idx, user in enumerate(input_fx_node.users):
-        if user == fx_node:
-          source_node_output_id = str(idx)
-          break
+      # Only use users index as output ID when source node has multiple outputs
+      # (i.e., when meta['val'] is a tuple/list).
+      # For single-output ops (like torch.cat), always use '0'.
+      out_val = input_fx_node.meta.get('val')
+      has_multiple_outputs = isinstance(out_val, (tuple, list))
+      if has_multiple_outputs:
+        for idx, user in enumerate(input_fx_node.users):
+          if user == fx_node:
+            source_node_output_id = str(idx)
+            break
       node.incomingEdges.append(
           IncomingEdge(
               sourceNodeId=input_fx_node.name,
