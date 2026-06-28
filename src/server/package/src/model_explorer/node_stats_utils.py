@@ -550,16 +550,24 @@ def collect_dtype(fx_node: FxNode) -> str:
   return 'N/A'
 
 
+def _safe_int(x):
+  """Convert SymInt or other symbolic types to plain int."""
+  try:
+    return int(x)
+  except Exception:
+    return str(x)
+
+
 def collect_input_shapes(fx_node: FxNode) -> str:
   """Get input tensor shapes as a JSON string."""
   shapes = get_input_shapes(fx_node)
-  return json.dumps([list(s) for s in shapes])
+  return json.dumps([[_safe_int(x) for x in s] for s in shapes])
 
 
 def collect_output_shapes(fx_node: FxNode) -> str:
   """Get output tensor shapes as a JSON string."""
   shapes = get_output_shapes(fx_node)
-  return json.dumps([list(s) for s in shapes])
+  return json.dumps([[_safe_int(x) for x in s] for s in shapes])
 
 
 def get_hardware_peak(dtype_str: str):

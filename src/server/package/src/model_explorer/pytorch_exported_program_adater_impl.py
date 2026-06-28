@@ -157,6 +157,8 @@ class PytorchExportedProgramAdapterImpl:
       )
 
   def print_tensor(self, tensor: torch.Tensor, size_limit: int = 16):
+    if tensor.device.type == 'meta':
+      return json.dumps("<meta tensor, no data>")
     shape = tensor.shape
     total_size = 1
     for dim in shape:
@@ -203,13 +205,17 @@ class PytorchExportedProgramAdapterImpl:
     if out_vals is None:
       return
 
+    def _safe_shape(shape):
+      """Convert a torch.Size (which may contain SymInt) to a JSON-safe list."""
+      return [int(s) if str(s).isdigit() else str(s) for s in shape]
+
     if isinstance(out_vals, (tuple, list)):
       for idx, val in enumerate(out_vals):
         metadata = MetadataItem(id=str(idx), attrs=[])
         if val is None:
           continue
         dtype = str(val.dtype)
-        shape = json.dumps(val.shape)
+        shape = json.dumps(_safe_shape(val.shape))
         metadata.attrs.append(KeyValue(key='tensor_shape', value=dtype + shape))
         node.outputsMetadata.append(metadata)
     elif isinstance(out_vals, torch.Tensor):
@@ -229,6 +235,15 @@ class PytorchExportedProgramAdapterImpl:
     elif isinstance(out_vals, bool):
       metadata = MetadataItem(
           id='0', attrs=[KeyValue(key='tensor_shape', value='bool[1]')]
+      )
+      node.outputsMetadata.append(metadata)
+    elif isinstance(out_vals, (int, float, torch.SymInt, torch.SymFloat, torch.SymBool)):
+      try:
+        val = int(out_vals)
+      except Exception:
+        val = str(out_vals)
+      metadata = MetadataItem(
+          id='0', attrs=[KeyValue(key='tensor_shape', value=f'scalar[{val}]')]
       )
       node.outputsMetadata.append(metadata)
     else:
